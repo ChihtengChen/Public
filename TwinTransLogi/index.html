@@ -6,7 +6,7 @@
 <meta name="description" content="《倉儲與運輸管理：以系統思維邁向雙軸轉型》— Allen 老師（陳志騰）著，AIBILA 研究室。14 章互動簡介，含三人敘事體例、決策金字塔 2.0、Logi-Twin 成熟度、本土案例與 585 道章末習題。">
 <meta name="keywords" content="物流, 倉儲, 運輸, WMS, TMS, 雙軸轉型, 教科書, OBE, AIBILA, Logi-Twin">
 <title>倉儲與運輸管理 — 以系統思維邁向雙軸轉型 ｜ AIBILA 研究室</title>
-<link rel="stylesheet" href="styles/main.css?v=20261007b">
+<link rel="stylesheet" href="styles/main.css?v=20261129">
 </head>
 <body>
 <a href="../Youth_AI_LPage/" class="back-home" aria-label="回到青年班首頁" style="position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:rgba(255,255,255,.92);color:#1f2328;font:600 12.5px system-ui,-apple-system,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.12);border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.10);backdrop-filter:saturate(140%) blur(6px);-webkit-backdrop-filter:saturate(140%) blur(6px);top:14px;right:14px;">← 回首頁</a>
@@ -27,6 +27,7 @@
       <button class="nav-tab" data-tab="part3">運輸作業篇</button>
       <button class="nav-tab" data-tab="epilogue">後記</button>
       <a class="nav-link" href="https://www.tenlong.com.tw/products/9786264018814" target="_blank" rel="noopener">購書連結 ↗</a>
+      <a class="nav-link js-goto-videos" href="#home-videos">影音節錄 ▶</a>
       <a class="nav-link" href="https://chihtengchen.github.io/AI_WMS_TMS" target="_blank" rel="noopener">會員專區 ↗</a>
     </nav>
     <div class="header-tools">
@@ -65,6 +66,7 @@
           <button class="btn btn-primary" onclick="document.querySelector('[data-tab=part1]').click()">即刻翻閱 →</button>
           <button class="btn btn-ghost" onclick="document.getElementById('home-features').scrollIntoView({behavior:'smooth'})">看五大特色</button>
           <a class="btn btn-ghost" href="https://www.tenlong.com.tw/products/9786264018814" target="_blank" rel="noopener">購書連結 ↗</a>
+          <a class="btn btn-ghost js-goto-videos" href="#home-videos">影音節錄 ▶</a>
           <a class="btn btn-ghost" href="https://chihtengchen.github.io/AI_WMS_TMS" target="_blank" rel="noopener">會員專區 ↗</a>
         </div>
       </div>
@@ -144,6 +146,32 @@
         </div>
       </div>
     </div>
+    <div class="section" id="home-videos">
+      <div class="section-inner">
+        <div class="section-eyebrow">VIDEO EXCERPTS</div>
+        <h2 class="section-title">影音節錄　特別單元與全書導覽</h2>
+        <p class="section-lede">2026 年 9 月 1 日「物流運籌人才—倉儲與運輸管理」證照專業教師研習營錄影節錄，共 2 支、約 17 分鐘。選擇右側單元即可播放。</p>
+        <div class="video-wrap">
+          <div class="video-stage">
+            <div class="video-player"><iframe id="video-frame" title="單元影片" loading="lazy"
+              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe></div>
+            <div class="video-now">
+              <div>
+                <div class="video-part" id="video-part"></div>
+                <h3 class="video-title" id="video-title"></h3>
+                <div class="video-meta" id="video-meta"></div>
+              </div>
+              <div class="video-nav">
+                <button id="video-prev" type="button">上一單元</button>
+                <button id="video-next" type="button">下一單元</button>
+              </div>
+            </div>
+            <div class="video-note">影片畫面已內含字幕與重點提醒；播放器另附繁體中文字幕軌（CC），可依需要開啟。影片由 Cloudflare Stream 串流播放。</div>
+          </div>
+          <aside class="video-list" aria-label="單元清單"><div id="video-list"></div></aside>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Part pages (rendered by JS) -->
@@ -180,6 +208,7 @@
       WAREHOUSE × TRANSPORT
       <div class="footer-links">
         <a href="https://www.tenlong.com.tw/products/9786264018814" target="_blank" rel="noopener">購書連結 ↗</a>
+        <a class="js-goto-videos" href="#home-videos">影音節錄 ▶</a>
         <a href="https://chihtengchen.github.io/AI_WMS_TMS" target="_blank" rel="noopener">會員專區 ↗</a>
       </div>
     </div>
@@ -192,5 +221,6 @@
 <!-- ===== SCRIPTS ===== -->
 <script src="scripts/data.js"></script>
 <script src="scripts/app.js"></script>
+<script src="scripts/videos.js"></script>
 </body>
 </html>
