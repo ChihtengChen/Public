@@ -2,8 +2,8 @@
 (function () {
   const HOST = "https://customer-a0y7846gpz552jlp.cloudflarestream.com/";
   const UNITS = [
-    { g: "特別單元", id: "special", no: "★", t: "陳慧娟執行長專題：物流雙軸轉型", d: "8:34", uid: "57a2f2ebef1688176de63100b2be0a6f" },
-    { g: "導覽", id: "guide", no: "00", t: "全書架構導覽（以系統思維邁向雙軸轉型）", d: "8:01", uid: "8b65245fd324d00b2b3dd67b85b9525d" }
+    { g: "陳慧娟執行長分享", id: "special", no: "★", t: "陳慧娟執行長專題：物流雙軸轉型", sp: "陳慧娟執行長", d: "8:34", uid: "57a2f2ebef1688176de63100b2be0a6f" },
+    { g: "全書架構導覽", id: "guide", no: "00", t: "作者對全書架構導覽（以系統思維邁向雙軸轉型）", sp: "作者 Allen 老師（陳志騰）", d: "8:01", uid: "8b65245fd324d00b2b3dd67b85b9525d" }
   ];
   const PLAY = UNITS.filter(u => u.uid);
   const $ = id => document.getElementById(id);
@@ -31,7 +31,8 @@
       encodeURIComponent(HOST + u.uid + "/thumbnails/thumbnail.jpg?time=3s") + (user ? "&autoplay=true" : "");
     $("video-part").textContent = u.g;
     $("video-title").textContent = u.t;
-    $("video-meta").textContent = "片長 " + u.d;
+    $("video-meta").textContent = "講者：" + u.sp + "　·　片長 " + u.d;
+    if (user) history.replaceState(null, "", "#video-" + u.id);
     document.querySelectorAll("button.video-item").forEach(b => b.setAttribute("aria-current", b.dataset.id === u.id));
     const i = PLAY.indexOf(u);
     $("video-prev").disabled = i === 0;
@@ -58,6 +59,8 @@
   $("video-prev").onclick = () => step(-1);
   $("video-next").onclick = () => step(1);
   document.querySelectorAll(".js-goto-videos").forEach(a => a.addEventListener("click", gotoVideos));
-  go(PLAY[0].id, false);
-  if (location.hash === "#home-videos") setTimeout(() => $("home-videos").scrollIntoView(), 200);
+  // 分享連結：#video-special、#video-guide 直接開啟對應單元
+  const m = location.hash.match(/^#video-(\w+)$/);
+  go(m ? m[1] : PLAY[0].id, false);
+  if (m || location.hash === "#home-videos") setTimeout(() => $("home-videos").scrollIntoView(), 200);
 })();

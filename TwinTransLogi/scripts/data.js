@@ -6,7 +6,7 @@
 
 window.BOOK_DATA = {
   meta: {
-    title: '倉儲與運輸管理',
+    title: 'AI 賦能倉儲與運輸管理',
     subtitle: '以系統思維邁向雙軸轉型',
     tagline: '14 章 · 585 道章末習題 · 61 張結構圖示',
     author: 'Allen 老師（陳志騰）',

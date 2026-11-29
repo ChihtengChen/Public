@@ -356,6 +356,9 @@ body.dark .feature-body strong { color: var(--amber-500); }
 .resource-card:hover { text-decoration: none; }
 .resource-list { margin: 8px 0 0 1.2em; padding: 0; }
 .resource-list li { margin-bottom: 4px; }
+.resource-btn { margin-top: 14px; }
+.resource-list a { color: var(--navy-700); font-weight: 600; }
+body.dark .resource-list a { color: var(--amber-500); }
 
 /* ===== Video excerpts (影音節錄) ===== */
 .video-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
@@ -1003,6 +1006,11 @@ body.dark .filter-count { background: rgba(212, 165, 116, 0.2); color: var(--amb
 }
 
 /* ===== Mobile ===== */
+@media (max-width: 760px) {
+  .header-inner { flex-wrap: wrap; row-gap: 8px; }
+  .nav-tabs { order: 3; flex-basis: 100%; }
+  .header-tools { margin-left: auto; }
+}
 @media (max-width: 600px) {
   .header-inner { gap: 12px; padding: 10px 16px; }
   .brand { font-size: 14px; }
