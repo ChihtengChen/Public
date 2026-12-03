@@ -8,7 +8,7 @@ window.LM_PROMO = {
   links: {
     // TODO 購書：全華圖書／天瓏商品頁網址確定後填入
     buy: null,
-    member: 'https://chihtengchen.github.io/LM_TALM/',
+    member: 'https://chihtengchen.github.io/LM_TALM/login/',
     // 第五篇案例篇固定入口（Cloudflare 302；目前指向 Google 協作平台）
     cases: 'https://ctone.com.tw/lm/cases',
     // TALM 官方網站（報名、考期以協會公告為準）
@@ -54,7 +54,7 @@ window.LM_PROMO = {
     {
       n: '05', color: 'ink',
       title: '完整教學資源',
-      body: '13 章教學網頁與投影片、<strong>題庫（學生版／教師版）</strong>與各章教學影片安排，授權教師可於會員專區取用。'
+      body: '13 章教學網頁與投影片、<strong>題庫（學生版／教師版）</strong>與各章教學影片安排，授權教師登入後取用。'
     }
   ],
 
