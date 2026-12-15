@@ -13,7 +13,7 @@ window.LM_PROMO = {
     // 第五篇案例篇固定入口（Cloudflare 302；目前指向 Google 協作平台）
     cases: 'https://ctone.com.tw/lm/cases',
     // TALM 官方網站（報名、考期以協會公告為準）
-    talm: 'https://www.talm.org.tw/',
+    talm: 'https://cer.ipacs.com.tw/talmweb/fe/app_promote',
     // 三部曲・二部曲廣宣頁（同在 Public repo）
     book2: '../TwinTransLogi/',
     // 個人首頁（Public repo 根目錄）
