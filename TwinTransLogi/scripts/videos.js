@@ -55,12 +55,21 @@
     }, 50);
   }
 
+  // 首屏「看全書導覽影片」：選好全書導覽單元，再捲到影音區（不自動播放）
+  function gotoGuide(e) {
+    e.preventDefault();
+    go("guide", false);
+    $("home-videos").scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", "#video");
+  }
+
   build();
   $("video-prev").onclick = () => step(-1);
   $("video-next").onclick = () => step(1);
   document.querySelectorAll(".js-goto-videos").forEach(a => a.addEventListener("click", gotoVideos));
-  // 分享連結：#video-special、#video-guide 直接開啟對應單元
+  document.querySelectorAll(".js-goto-guide").forEach(a => a.addEventListener("click", gotoGuide));
+  // 分享連結：#video（影音區）、#video-special、#video-guide 直接開啟對應單元
   const m = location.hash.match(/^#video-(\w+)$/);
   go(m ? m[1] : PLAY[0].id, false);
-  if (m || location.hash === "#home-videos") setTimeout(() => $("home-videos").scrollIntoView(), 200);
+  if (m || location.hash === "#home-videos" || location.hash === "#video") setTimeout(() => $("home-videos").scrollIntoView(), 200);
 })();

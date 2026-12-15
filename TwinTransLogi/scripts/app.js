@@ -22,7 +22,7 @@
     document.getElementById('hero-title').innerHTML = m.title;
     document.getElementById('hero-subtitle').innerHTML = m.subtitle;
     document.getElementById('hero-tagline').innerHTML =
-      `<strong>14 章</strong>從觀點建構到實作落地　·　<strong>585 道</strong>章末習題　·　<strong>61 張</strong>結構圖示　·　<strong>三人敘事體例</strong>跟著角色學物流——一本為 <strong>AI 時代物流人</strong>寫的新教科書`;
+      `全書 <strong>14 章</strong>從觀點建構到實作落地　·　Ch1–13 每章 45 題，共 <strong>585 題</strong>章末習題　·　<strong>61 張</strong>結構圖示　·　<strong>三人敘事體例</strong>跟著角色學物流——一本為 <strong>AI 時代物流人</strong>寫的新教科書`;
 
     const fGrid = document.getElementById('features-grid');
     fGrid.innerHTML = D.features.map(f => `
@@ -177,7 +177,7 @@
     ` : '';
 
     const statusLabel = {
-      done: 'v' + (ch.version || '') + ' 已交付',
+      done: '',
       draft: '修訂中',
       todo: '規劃中'
     }[ch.status] || '';
@@ -190,7 +190,7 @@
           <div class="ch-axes">
             ${ch.axes.map(a => `<span class="ch-axis-chip ${a.toLowerCase()}">${a}</span>`).join('')}
           </div>
-          <span class="ch-status-chip ${ch.status === 'done' ? '' : ch.status}">${statusLabel}</span>
+          ${statusLabel ? `<span class="ch-status-chip ${ch.status}">${statusLabel}</span>` : ''}
         </div>
         ${ch.video ? `
         <div class="ch-video">

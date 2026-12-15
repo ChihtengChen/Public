@@ -8,7 +8,7 @@ window.BOOK_DATA = {
   meta: {
     title: 'AI 賦能倉儲與運輸管理',
     subtitle: '以系統思維邁向雙軸轉型',
-    tagline: '14 章 · 585 道章末習題 · 61 張結構圖示',
+    tagline: '全書 14 章 · Ch1–13 每章 45 題，共 585 題章末習題 · 61 張結構圖示',
     author: 'Allen 老師（陳志騰）',
     affiliation: '國立臺中科技大學 AI 應用工程學位學程教師',
     lab: 'AIBILA 研究室',
@@ -45,7 +45,7 @@ window.BOOK_DATA = {
       n: '05',
       color: 'purple',
       title: 'PBL 五區塊 + 章末三大元件　完整 OBE 教學支援',
-      body: '每章固定 <strong>章前情境 → 核心議題 → 知識展開 → 工具技術 → 反思 + AIBILA Prompt Box</strong>。章末三大元件：五點摘要 + 詞彙索引 + <strong>45 題章末習題</strong>，13 章合計 <strong>585 題</strong>。'
+      body: '每章固定 <strong>章前情境 → 核心議題 → 知識展開 → 工具技術 → 反思 + AIBILA Prompt Box</strong>。章末三大元件：五點摘要 + 詞彙索引 + 章末習題（<strong>全書 14 章；Ch1–13 每章 45 題，共 585 題</strong>）。'
     }
   ],
 
@@ -433,7 +433,7 @@ window.BOOK_DATA = {
 
   // 試讀題（每章 1 題單選）
   trialQuestions: [
-    { ch: 'ch01', q: '本書「五元組」指的是哪五個元素？', opts: ['人、車、貨、倉、路', '人、貨、場、車、路', '人、物、車、倉、路', '人、貨、倉、車、路'], ans: 'B', exp: '本書定版五元組為「人、貨、場、車、路」。「物→貨」「倉→場」是 v2_3 五元組命名規則升級。' },
+    { ch: 'ch01', q: '本書「五元組」指的是哪五個元素？', opts: ['人、車、貨、倉、路', '人、貨、場、車、路', '人、物、車、倉、路', '人、貨、倉、車、路'], ans: 'B', exp: '本書的五元組是「人、貨、場、車、路」。' },
     { ch: 'ch03', q: '兩階段決策金字塔的「分析階段」順序為何？', opts: ['KPI → KRI → CFA → EFA', 'KRI → KPI → CFA → EFA', 'EFA → CFA → KPI → KRI', 'KRI → CFA → KPI → EFA'], ans: 'B', exp: '分析階段為 KRI（早期警訊）→ KPI（常態指標）→ CFA（共同因子）→ EFA（探索性因子）。' },
     { ch: 'ch08', q: 'OTIF 包含哪四項全達成的條件？', opts: ['準時 + 全量 + 無錯送 + 品質無破損', '準時 + 滿載 + 一次結帳 + 客戶滿意', '時效 + 成本 + 品質 + 碳排', '訂單 + 派車 + 送貨 + 簽收'], ans: 'A', exp: 'OTIF = On-Time In-Full：準時送達 + 全量無缺件 + 無錯送 + 品質無破損四項全達成，倉儲篇五章綜合 KRI。' },
     { ch: 'ch13', q: 'GHG Protocol Scope 3 通常涵蓋什麼？', opts: ['倉庫照明用電', '自有車柴油', '外包車運輸與上下游間接排放', '可再生能源憑證'], ans: 'C', exp: 'Scope 1 = 自有設備直接排放（車輛柴油等）；Scope 2 = 外購電力／熱（倉庫照明）；Scope 3 = 間接排放（外包車輛、上下游採購等）。中小物流商盲點。' }

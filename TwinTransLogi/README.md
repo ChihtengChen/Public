@@ -36,11 +36,11 @@ TwinTransLogi/
 | P0 | DX/SX 雙軸視覺語言 + 五大特色 | ✅ |
 | P1 | 章節 sub-nav + IntersectionObserver 高亮 | ✅ |
 | P1 | 圖片 lightbox（zoom + ESC） | ✅ |
-| P1 | 三色聊天氣泡（Allen 紫 / Ware 藍 / Route 綠） | ✅ |
+| P1 | 三色聊天氣泡（Allen 藍 #2F6690 / Ware 琥珀 #A86520 / Route 綠 #1F7A70，依品牌檔 v0.2） | ✅ |
 | P2 | 鍵盤快捷（1234/／搜尋/Esc） | ✅ |
 | P2 | 全文搜尋（章名／術語／KRI／對話） | ✅ |
 | P2 | 列印模式（Ctrl+P 自動展開） | ✅ |
-| P2 | 章節進度標 ✅ 已交付 | ✅ |
+| P2 | 章節進度標（修訂中／規劃中才顯示；完稿章節不顯示版本） | ✅ |
 | P3 | DX/SX filter chips（每篇可篩） | ✅ |
 | P3 | 三角色名言輪播 | ✅ |
 | P3 | 章末試讀題（4 章樣本） | ✅ |
