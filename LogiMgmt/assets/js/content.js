@@ -6,13 +6,14 @@
 
 window.LM_PROMO = {
   links: {
-    // TODO 購書：全華圖書／天瓏商品頁網址確定後填入
+    // 購書：全華圖書／天瓏商品頁網址確定後填入；null 時按鈕隱藏
     buy: null,
+    // 會員專區：授權網頁上線後填入（或改用 https://ctone.com.tw/lm/member）；null 時按鈕隱藏
     member: 'https://chihtengchen.github.io/LM_TALM/login/',
     // 第五篇案例篇固定入口（Cloudflare 302；目前指向 Google 協作平台）
     cases: 'https://ctone.com.tw/lm/cases',
     // TALM 官方網站（報名、考期以協會公告為準）
-    talm: 'https://cer.ipacs.com.tw/talmweb/fe/app_promote',
+    talm: 'https://www.talm.org.tw/',
     // 三部曲・二部曲廣宣頁（同在 Public repo）
     book2: '../TwinTransLogi/',
     // 個人首頁（Public repo 根目錄）
@@ -22,8 +23,8 @@ window.LM_PROMO = {
   // Cloudflare Stream 影片；id 為 null 時整個影音區塊隱藏
   videos: [
     {
-      id: null, // TODO 上傳 Ch01 NotebookLM 影片到 Cloudflare Stream 後填入 video uid
-      customer: null, // TODO Stream 的 customer code（customer-xxxx.cloudflarestream.com）
+      id: null, // Ch01 影片上傳 Cloudflare Stream 後填入 video uid
+      customer: null, // Stream 的 customer code（customer-xxxx.cloudflarestream.com）
       ch: 'CH01',
       title: '現代物流運作的底層結構',
       note: '以 NotebookLM 製作的章節導讀影片'
@@ -39,7 +40,7 @@ window.LM_PROMO = {
     {
       n: '02', color: 'sx',
       title: '新增第十三章　雙軸轉型',
-      body: '數位轉型（Digital Transformation, DX）× 永續轉型（Sustainability Transformation, SX）同步推進，學會<strong>「一投入、雙效益」</strong>的思維；涵蓋 GHG Protocol 三範疇、TCFD 揭露框架與成熟度模型。'
+      body: '數位轉型（DX）× 永續轉型（SX）同步推進，學會<strong>「一投入、雙效益」</strong>的思維；涵蓋 GHG Protocol 三範疇、TCFD 揭露框架與成熟度模型。'
     },
     {
       n: '03', color: 'dx',
@@ -95,7 +96,7 @@ window.LM_PROMO = {
     2: '從系統、物流中心到倉儲與配送，建立操作認知',
     3: '物流資訊與設備，提升技術視野',
     4: '管理、規劃、全球運籌與職涯，拓展策略視野',
-    5: '7 家物流服務案例＋2 篇競爭力專文，對照在地實務'
+    5: '2 篇競爭力專文＋7 家物流服務案例，對照在地實務'
   },
 
   stats: [
@@ -103,7 +104,7 @@ window.LM_PROMO = {
     { num: '332', label: '張教學投影片' },
     { num: '686', label: '題題庫' },
     { num: '78', label: '支影片安排' },
-    { num: '7', label: '家企業案例' }
+    { num: '7', label: '家物流服務案例' }
   ],
 
   talm: {
