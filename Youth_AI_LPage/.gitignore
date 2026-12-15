@@ -14,6 +14,11 @@ Desktop.ini
 _local_*
 ~$*
 
+# 草稿、打包檔、部署筆記不上公開站（原檔已移到 AIBILA\Youth_AI_Camp\07_OutreachLanding\_草稿）
+temp/
+*.zip
+deploy/
+
 # Build / deps (just in case)
 __pycache__/
 *.pyc

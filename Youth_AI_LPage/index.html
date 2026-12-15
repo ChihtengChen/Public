@@ -14,7 +14,7 @@
 </script>
 
 <title>青年 AI 實戰養成班 · 智慧營運班｜AI 賦能營運優化 · 工研院服務系統科技中心</title>
-<meta name="description" content="智慧營運-青年AI實戰養成班：AI 賦能營運優化（流通服務業）。以智慧物流為核心關鍵、以營運優化為目的,240 小時培育「智慧營運優化工程師」。工研院服務系統科技中心 · 育合用好的智慧生態系推手。">
+<meta name="description" content="智慧營運-青年AI實戰養成班：AI 賦能營運優化（流通服務業）。以智慧物流為核心關鍵、以營運優化為目的，240 小時培育「智慧營運優化工程師」。工研院服務系統科技中心 · 育合用好的智慧生態系推手。">
 
 <meta property="og:title" content="青年 AI 實戰養成班 · 智慧營運班｜AI 賦能營運優化">
 <meta property="og:description" content="工研院服務系統科技中心 DNA · 育合用好的智慧生態系推手 · 邀廠商與有志青年共學共好">
@@ -43,7 +43,7 @@
     --teal-deep:#1C7293;
     --teal-soft:#E8F4F3;
     /* Surface */
-    --cream:#FAF6EF;
+    --cream:#FDFAF6;
     --warm:#FFF6E5;
     --soft:#EEF1F5;
     --white:#FFFFFF;
@@ -68,11 +68,14 @@
   --shadow-gold:0 8px 28px rgba(224,164,88,.32);
   --shadow-teal:0 8px 28px rgba(0,169,157,.28);
 
-  /* Transitions */
-  --t-fast:  all .15s ease;
-  --t-base:  all .25s ease;
-  --t-slow:  all .45s ease;
-  --t-spring:all .5s cubic-bezier(.22,1,.36,1);
+  /* Motion（UI 動畫 ≤ 300ms、ease-out；過場一律寫明屬性） */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 160ms;
+  --dur-base: 200ms;
+  --t-fast:  transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  --t-base:  transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+  --t-slow:  var(--t-base);
+  --t-spring:var(--t-base);
 
   /* Layout */
   --max-w:  1120px;
@@ -219,7 +222,7 @@ button { font-family: inherit; }
   white-space: nowrap;
   height: 100%;
 }
-.tab-btn:hover { color: #fff; background: rgba(255,255,255,.05); }
+@media (hover: hover) { .tab-btn:hover { color: #fff; background: rgba(255,255,255,.05); } }
 .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(255,255,255,.04); }
 .tab-btn.t-student.active { color: var(--teal); border-bottom-color: var(--teal); }
 .tab-btn.t-vision.active { color: var(--gold-soft); border-bottom-color: var(--gold-soft); }
@@ -282,7 +285,7 @@ button { font-family: inherit; }
   letter-spacing: .5px;
 }
 .mobile-menu button.mmitem:last-child { border-bottom: none; }
-.mobile-menu button.mmitem:hover { background: rgba(255,255,255,.06); color: #fff; }
+@media (hover: hover) { .mobile-menu button.mmitem:hover { background: rgba(255,255,255,.06); color: #fff; } }
 
 @media (max-width: 780px) {
   .hamburger { display: flex; }
@@ -346,7 +349,7 @@ h2.section-title::after {
 .sr {
   opacity: 0;
   transform: translateY(36px);
-  transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
+  transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
 }
 .sr.in-view { opacity: 1; transform: none; }
 .sr-d1 { transition-delay: .08s; }
@@ -437,11 +440,14 @@ h2.section-title::after {
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
   pointer-events: none;
 }
-.hbtn:hover::before { animation: btnShine .8s ease; }
-.hbtn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+@media (hover: hover) { .hbtn:hover::before { animation: btnShine .3s var(--ease-out); } }
+@media (hover: hover) { .hbtn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.25); } }
 .hbtn.primary   { background: var(--gold);  color: var(--navy); }
 .hbtn.secondary { background: var(--teal);  color: #fff; }
 .hbtn.ghost     { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+/* 次要動作：文字連結樣式（不搶兩顆主按鈕） */
+.play-link { align-self: center; background: none; border: 0; padding: 10px 4px; color: #fff; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.55); cursor: pointer; }
+@media (hover: hover) { .play-link:hover { text-decoration-color: #fff; } }
 @keyframes btnShine { to { left: 130%; } }
 
 /* Hero Statistics Counters Dashboard */
@@ -468,7 +474,7 @@ h2.section-title::after {
 @keyframes ringPulse { 0%,100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.12); opacity: .9; } }
 .stat-card .counter, .stat-card .s-unit, .stat-card .s-label { position: relative; z-index: 1; }
 .stat-card .counter { font-size: 40px; font-weight: 900; color: var(--gold); line-height: 1; display: block; font-variant-numeric: tabular-nums; }
-.stat-card .s-unit  { font-size: 10px; color: rgba(255,255,255,.5); letter-spacing: 1px; margin-top: 1px; display: block; }
+.stat-card .s-unit  { font-size: 11px; color: rgba(255,255,255,.5); letter-spacing: 1px; margin-top: 1px; display: block; }
 .stat-card .s-label { color: rgba(255,255,255,.75); margin-top: 8px; font-size: 12.5px; font-weight: 600; display: block; }
 
 @media (max-width: 780px) { .hero-stats { grid-template-columns: repeat(2,1fr); } .hero-home h1 { font-size: 32px; } .hero-home .lead { font-size: 16px; } }
@@ -503,8 +509,8 @@ h2.section-title::after {
 ============================================================ */
 .four-step { background: #fff; }
 .step-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 24px; border: 1px solid var(--line); background: #fff; }
-.step-grid:hover .step-cell { opacity: 0.42; transition: opacity .3s ease, transform .3s ease, box-shadow .3s ease; }
-.step-grid:hover .step-cell:hover { opacity: 1; transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 48px rgba(0,0,0,.13); z-index: 2; }
+@media (hover: hover) { .step-grid:hover .step-cell { opacity: 0.42; transition: opacity .3s ease, transform .3s ease, box-shadow .3s ease; } }
+@media (hover: hover) { .step-grid:hover .step-cell:hover { opacity: 1; transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 48px rgba(0,0,0,.13); z-index: 2; } }
 
 .step-cell { padding: 34px 28px; border-right: 1px solid var(--line); position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; }
 .step-cell:last-child { border-right: none; }
@@ -542,10 +548,10 @@ h2.section-title::after {
 .triad-card.A { border-color: var(--gold); }
 .triad-card.B { border-color: var(--teal); }
 .triad-card.C { border-color: var(--navy); }
-.triad-card:hover { transform: translateY(-6px); }
-.triad-card.A:hover { box-shadow: 0 20px 44px rgba(0,0,0,.1), 0 0 0 1px var(--gold); }
-.triad-card.B:hover { box-shadow: 0 20px 44px rgba(0,0,0,.1), 0 0 0 1px var(--teal); }
-.triad-card.C:hover { box-shadow: 0 20px 44px rgba(0,0,0,.1), 0 0 0 1px var(--navy); }
+@media (hover: hover) { .triad-card:hover { transform: translateY(-6px); } }
+@media (hover: hover) { .triad-card.A:hover { box-shadow: 0 20px 44px rgba(0,0,0,.1), 0 0 0 1px var(--gold); } }
+@media (hover: hover) { .triad-card.B:hover { box-shadow: 0 20px 44px rgba(0,0,0,.1), 0 0 0 1px var(--teal); } }
+@media (hover: hover) { .triad-card.C:hover { box-shadow: 0 20px 44px rgba(0,0,0,.1), 0 0 0 1px var(--navy); } }
 .triad-card .tc-label { font-family: "Calibri", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 3px; }
 .triad-card.A .tc-label { color: var(--gold-deep); }
 .triad-card.B .tc-label { color: var(--teal); }
@@ -570,7 +576,7 @@ h2.section-title::after {
 .birth-tl { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 24px; border: 1px solid var(--line); }
 .birth-step { padding: 24px 18px; border-right: 1px solid var(--line); position: relative; text-align: center; background: #fff; transition: transform .25s, box-shadow .25s; }
 .birth-step:last-child { border-right: none; }
-.birth-step:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.08); z-index: 1; }
+@media (hover: hover) { .birth-step:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.08); z-index: 1; } }
 .birth-step.highlight { background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%); color: #fff; }
 .birth-step.finale { background: var(--navy); color: #fff; }
 .birth-step .bs-num { font-family: "Calibri", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
@@ -597,7 +603,7 @@ h2.section-title::after {
 .cta-card { padding: 36px 32px; position: relative; border: 2px solid; overflow: hidden; transition: transform .3s, box-shadow .3s; }
 .cta-card.vendor  { background: rgba(224,164,88,.08); border-color: var(--gold); }
 .cta-card.student { background: rgba(0,169,157,.08);  border-color: var(--teal); }
-.cta-card:hover { transform: translateY(-4px); }
+@media (hover: hover) { .cta-card:hover { transform: translateY(-4px); } }
 .cta-card .cta-tag { font-family: "Calibri", sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: 3px; margin-bottom: 10px; }
 .cta-card.vendor .cta-tag { color: var(--gold); }
 .cta-card.student .cta-tag{ color: var(--teal); }
@@ -633,11 +639,11 @@ h2.section-title::after {
 .brief-callout p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; }
 .brief-callout p b { color: var(--navy); }
 .brief-callout .bc-cta { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 14px; letter-spacing: .5px; flex: 0 0 auto; transition: var(--t-fast); }
-.brief-callout .bc-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11,37,69,.25); background: var(--navy-soft); }
+@media (hover: hover) { .brief-callout .bc-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11,37,69,.25); background: var(--navy-soft); } }
 .brief-callout .bc-cta::after { content: "↗"; font-size: 13px; }
 .brief-callout .bc-cta-stack { display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
 .brief-callout .bc-cta.is-replay { background: var(--gold-deep); position: relative; }
-.brief-callout .bc-cta.is-replay:hover { background: #8E6427; box-shadow: 0 8px 20px rgba(184,132,58,.35); }
+@media (hover: hover) { .brief-callout .bc-cta.is-replay:hover { background: #8E6427; box-shadow: 0 8px 20px rgba(184,132,58,.35); } }
 .brief-callout .bc-cta.is-replay::after { content: " ▶"; font-size: 11px; }
 @media (max-width: 780px) { .brief-callout .bc-inner { flex-direction: column; align-items: flex-start; gap: 14px; padding: 0 16px; } .brief-callout .bc-cta-stack { width: 100%; } .brief-callout .bc-cta { width: 100%; justify-content: center; } }
 
@@ -655,10 +661,10 @@ h2.section-title::after {
 .w4-grid .cell.dark { background: var(--navy); color: #fff; }
 .w4-grid .cell::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
 .w4-grid .cell::after {
-  content: ""; position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width .45s cubic-bezier(.22,1,.36,1); z-index: 3;
+  content: ""; position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width .3s var(--ease-out); z-index: 3;
 }
-.w4-grid .cell:hover::after { width: 100%; }
-.w4-grid .cell:hover { transform: translateY(-4px); z-index: 1; box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+@media (hover: hover) { .w4-grid .cell:hover::after { width: 100%; } }
+@media (hover: hover) { .w4-grid .cell:hover { transform: translateY(-4px); z-index: 1; box-shadow: 0 8px 24px rgba(0,0,0,.1); } }
 .w4-grid .w-letter { font-family: "Calibri", sans-serif; font-size: 22px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 8px; letter-spacing: 1px; }
 .w4-grid .w-zh { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
 .w4-grid .cell:not(.dark) .w-zh { color: var(--navy); }
@@ -690,13 +696,13 @@ h2.section-title::after {
 .gap-card { padding: 32px; border: 1px solid var(--line); position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; }
 .gap-card.major { background: var(--warm); border-top: 4px solid var(--gold); border-color: var(--gold); }
 .gap-card.minor { background: #fff; border-top: 4px solid var(--teal); }
-.gap-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
-.gap-card::before { content: ""; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; transition: width .4s ease; }
+@media (hover: hover) { .gap-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); } }
+.gap-card::before { content: ""; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; transition: width .3s var(--ease-out); }
 .gap-card.major::before { background: var(--gold); }
 .gap-card.minor::before { background: var(--teal); }
-.gap-card:hover::before { width: 100%; }
+@media (hover: hover) { .gap-card:hover::before { width: 100%; } }
 
-.gap-card .gap-tag { font-family: "Calibri", sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 3px; }
+.gap-card .gap-tag { font-family: "Calibri", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 3px; }
 .gap-card.major .gap-tag { color: var(--gold-deep); }
 .gap-card.minor .gap-tag { color: var(--teal-deep); }
 .gap-card h3 { font-size: 28px; font-weight: 900; color: var(--navy); line-height: 1.25; margin: 8px 0 14px; }
@@ -718,7 +724,7 @@ h2.section-title::after {
 .dna-block .section-lead b { color: var(--gold); }
 .dna-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
 .dna-card { background: rgba(255,255,255,.05); border-left: 3px solid var(--gold); padding: 24px 22px; position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; }
-.dna-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+@media (hover: hover) { .dna-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); } }
 .dna-card::before {
   content: "DNA"; position: absolute; right: -10px; bottom: -14px; font-size: 80px; font-family: "Calibri", sans-serif; font-weight: 900;
   letter-spacing: -4px; color: rgba(0,169,157,.06); pointer-events: none; line-height: 1; z-index: 0; user-select: none;
@@ -739,32 +745,32 @@ h2.section-title::after {
 .schedule { background: var(--cream); }
 .sched-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 14px; }
 .sched-card { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); padding: 24px 26px; transition: transform .3s, box-shadow .3s; }
-.sched-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+@media (hover: hover) { .sched-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); } }
 .sched-card .sch-when { font-family: "Calibri", sans-serif; color: var(--gold-deep); font-size: 12.5px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 6px; }
 .sched-card h4 { font-size: 18px; color: var(--navy); font-weight: 800; margin-bottom: 6px; }
 .sched-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
 .sched-card.community { background: linear-gradient(135deg, #FFFBF2 0%, #FFF4DC 100%); border-left-color: var(--gold); position: relative; }
 .sched-card.community.teal { background: linear-gradient(135deg, #F0FBFA 0%, #DCF5F1 100%); border-left-color: var(--teal); }
 .sched-card .join-btn { display: inline-block; margin-top: 10px; background: var(--gold); color: var(--navy); padding: 10px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 700; letter-spacing: .5px; transition: var(--t-fast); }
-.sched-card .join-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(224,164,88,.32); }
+@media (hover: hover) { .sched-card .join-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(224,164,88,.32); } }
 .sched-card .join-btn.teal-btn { background: var(--teal); color: #fff; }
-.sched-card .join-btn.teal-btn:hover { box-shadow: 0 6px 16px rgba(0,169,157,.32); }
+@media (hover: hover) { .sched-card .join-btn.teal-btn:hover { box-shadow: 0 6px 16px rgba(0,169,157,.32); } }
 .form-block .join-btn { display: inline-block; background: var(--gold); color: var(--navy); padding: 12px 24px; border-radius: 6px; font-size: 15px; font-weight: 700; letter-spacing: .5px; text-decoration: none; transition: var(--t-fast); }
-.form-block .join-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(224,164,88,.32); }
+@media (hover: hover) { .form-block .join-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(224,164,88,.32); } }
 .form-block .join-btn.teal-btn { background: var(--teal); color: #fff; }
-.form-block .join-btn.teal-btn:hover { box-shadow: 0 6px 16px rgba(0,169,157,.32); }
+@media (hover: hover) { .form-block .join-btn.teal-btn:hover { box-shadow: 0 6px 16px rgba(0,169,157,.32); } }
 @media (max-width: 680px) { .sched-grid { grid-template-columns: 1fr; } }
 
 /* Countdown timer styles */
 .countdown-wrap { display: inline-flex; flex-direction: column; gap: 12px; margin-top: 22px; padding: 20px 26px; background: rgba(224,164,88,.09); border: 1px solid rgba(224,164,88,.28); border-left: 4px solid var(--gold); border-radius: 2px; }
 .countdown-wrap.teal-cd { background: rgba(0,169,157,.09); border-color: rgba(0,169,157,.28); border-left-color: var(--teal); }
-.cd-label { font-size: 10.5px; font-weight: 800; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+.cd-label { font-size: 11px; font-weight: 800; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
 .countdown-wrap.teal-cd .cd-label { color: var(--teal); }
 .cd-timer { display: flex; align-items: flex-end; gap: 6px; }
 .cd-unit  { display: flex; flex-direction: column; align-items: center; min-width: 54px; }
 .cd-num { font-family: "Calibri", Georgia, sans-serif; font-size: 38px; font-weight: 900; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
 .countdown-wrap.teal-cd .cd-num { color: var(--teal); }
-.cd-text { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 1.5px; margin-top: 3px; }
+.cd-text { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 1.5px; margin-top: 3px; }
 .cd-sep  { font-size: 30px; font-weight: 900; color: var(--gold); line-height: 1; padding-bottom: 14px; opacity: .5; }
 .countdown-wrap.teal-cd .cd-sep { color: var(--teal); }
 @media (max-width: 480px) { .cd-num { font-size: 30px; } .cd-unit { min-width: 42px; } .countdown-wrap { padding: 14px 16px; } }
@@ -817,11 +823,11 @@ h2.section-title::after {
 .fit { background: var(--cream); }
 .fit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
 .fit-col { padding: 32px; transition: transform .3s; }
-.fit-col:hover { transform: translateY(-3px); }
+@media (hover: hover) { .fit-col:hover { transform: translateY(-3px); } }
 .fit-no { background: #FFF6F4; border: 1px solid #F4C5BC; filter: saturate(0.55); opacity: 0.82; transition: filter .3s, opacity .3s; }
-.fit-no:hover { filter: saturate(0.7); opacity: 0.9; }
+@media (hover: hover) { .fit-no:hover { filter: saturate(0.7); opacity: 0.9; } }
 .fit-yes { background: rgba(0,169,157,.08); border: 1px solid rgba(0,169,157,.3); box-shadow: var(--shadow-teal), 0 0 0 1px rgba(0,169,157,.18); }
-.fit-yes:hover { box-shadow: 0 0 32px rgba(0,169,157,.35), 0 0 0 2px rgba(0,169,157,.3); }
+@media (hover: hover) { .fit-yes:hover { box-shadow: 0 0 32px rgba(0,169,157,.35), 0 0 0 2px rgba(0,169,157,.3); } }
 .fit-col h3 { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
 .fit-yes h3 { color: var(--teal); }
 .fit-no h3 { color: #C84A3A; }
@@ -861,11 +867,11 @@ h2.section-title::after {
   width: 220%; height: 220%;
   background: linear-gradient(120deg, transparent, rgba(255,255,255,.1), transparent);
   transform: rotate(25deg);
-  transition: .7s;
+  transition: top .3s var(--ease-out), left .3s var(--ease-out);
   pointer-events: none;
 }
-.rcard:hover::after    { top: 100%; left: 100%; }
-.rcard:hover           { transform: translateY(-6px); background: rgba(255,255,255,.1); }
+@media (hover: hover) { .rcard:hover::after    { top: 100%; left: 100%; } }
+@media (hover: hover) { .rcard:hover           { transform: translateY(-6px); background: rgba(255,255,255,.1); } }
 .rcard .big {
   font-family: Georgia, serif;
   font-size: 52px;
@@ -876,7 +882,7 @@ h2.section-title::after {
   font-variant-numeric: tabular-nums;
   transition: color .3s;
 }
-.rcard:hover .big { color: #FFD07A; text-shadow: 0 0 30px rgba(224,164,88,.4); }
+@media (hover: hover) { .rcard:hover .big { color: #FFD07A; text-shadow: 0 0 30px rgba(224,164,88,.4); } }
 .rcard .unit { font-size: 15px; color: #CADCFC; margin-bottom: 14px; font-weight: 500; }
 .rcard h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fff; }
 .rcard p  { font-size: 13px; color: #B8C6D9; line-height: 1.7; }
@@ -889,7 +895,7 @@ h2.section-title::after {
 .curri { background: #fff; }
 .vmda { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 14px 0 36px; }
 .vmda-cell { padding: 24px 18px; text-align: center; transition: transform .25s; }
-.vmda-cell:hover { transform: translateY(-4px); }
+@media (hover: hover) { .vmda-cell:hover { transform: translateY(-4px); } }
 .vmda-cell .letter { font-family: Georgia, serif; font-size: 48px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
 .vmda-cell .name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
 .vmda-cell .sub { font-size: 12px; color: var(--muted); }
@@ -909,7 +915,7 @@ h2.section-title::after {
   }
 }
 .week { background: var(--cream); padding: 22px 20px; border-radius: 4px; position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; }
-.week:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.08); }
+@media (hover: hover) { .week:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.08); } }
 .week .wlabel { font-size: 12px; font-weight: 800; letter-spacing: 2px; }
 .week:nth-child(1) .wlabel { color: var(--teal); }
 .week:nth-child(2) .wlabel { color: var(--gold-deep); }
@@ -928,7 +934,7 @@ h2.section-title::after {
 details { border-bottom: 1px solid var(--line); padding: 18px 0; transition: background .2s, padding .2s; }
 details[open] { background: rgba(0,169,157,.04); padding-left: 14px; border-radius: var(--r-md); }
 summary { cursor: pointer; font-size: 16px; font-weight: 600; color: var(--navy); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
-summary:hover { color: var(--teal); }
+@media (hover: hover) { summary:hover { color: var(--teal); } }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "\002B"; color: var(--teal); font-size: 22px; font-weight: 300; transition: transform .25s ease; flex: 0 0 auto; display: inline-block; }
 details[open] summary::after { transform: rotate(45deg); color: var(--navy); }
@@ -941,7 +947,7 @@ details p { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-he
 .syllabus-btn {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 13px 26px; background: var(--teal); color: #fff; border: none; border-radius: var(--r-sm); font-size: 15px; font-weight: 700; cursor: pointer; transition: var(--t-fast); letter-spacing: .5px; position: relative; overflow: hidden;
 }
-.syllabus-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-teal); background: var(--teal-deep); }
+@media (hover: hover) { .syllabus-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-teal); background: var(--teal-deep); } }
 .syllabus-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
 .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1200; background: rgba(10,30,58,.75); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; }
@@ -952,7 +958,7 @@ details p { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-he
 .modal-head h3 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
 .modal-head p  { font-size: 13.5px; color: rgba(255,255,255,.72); }
 .modal-close { position: absolute; top: 18px; right: 20px; background: rgba(255,255,255,.12); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
-.modal-close:hover { background: rgba(255,255,255,.25); }
+@media (hover: hover) { .modal-close:hover { background: rgba(255,255,255,.25); } }
 .modal-body { padding: 28px 32px; }
 .modal-week { margin-bottom: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
 .modal-week:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -995,7 +1001,7 @@ details p { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-he
   padding: 36px 32px 28px 36px;
   display: flex;
   flex-direction: column;
-  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s var(--ease-out);
   text-decoration: none;
   color: inherit;
   position: relative;
@@ -1016,15 +1022,15 @@ details p { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-he
 }
 
 /* 懸停效果：卡片微微浮起、邊框變色、左側條加寬 */
-.paper-card:hover {
+@media (hover: hover) { .paper-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 20px 38px rgba(11, 37, 69, 0.08);
   border-color: rgba(224, 164, 88, 0.4);
-}
+} }
 
-.paper-card:hover::before {
+@media (hover: hover) { .paper-card:hover::before {
   width: 8px; /* 懸停時左側色彩條微加粗，增加反饋感 */
-}
+} }
 
 /* 頂部標籤與膠囊化 */
 .paper-card .p-tag {
@@ -1054,9 +1060,9 @@ details p { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-he
   transition: color 0.2s ease;
 }
 
-.paper-card:hover h3 {
+@media (hover: hover) { .paper-card:hover h3 {
   color: var(--navy-soft);
-}
+} }
 
 /* 副標題 / 摘要 */
 .paper-card .p-sub {
@@ -1112,13 +1118,13 @@ details p { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-he
 }
 
 /* 懸停時箭頭向右滑動 */
-.paper-card:hover .p-cta {
+@media (hover: hover) { .paper-card:hover .p-cta {
   color: var(--teal);
-}
+} }
 
-.paper-card:hover .p-cta::after {
+@media (hover: hover) { .paper-card:hover .p-cta::after {
   transform: translateX(6px);
-}
+} }
 
 /* RWD 調整 */
 @media (max-width: 480px) {
@@ -1150,7 +1156,7 @@ footer.site-foot .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr;
 footer.site-foot h5 { color: #fff; font-size: 14px; margin-bottom: 10px; font-weight: 700; letter-spacing: 1px; }
 footer.site-foot p, footer.site-foot li { line-height: 1.85; font-size: 13px; }
 footer.site-foot ul { list-style: none; }
-footer.site-foot a:hover { color: var(--gold); }
+@media (hover: hover) { footer.site-foot a:hover { color: var(--gold); } }
 footer.site-foot .copy { border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; text-align: center; color: rgba(255,255,255,.5); font-size: 12px; }
 footer.site-foot .copy b { color: var(--gold); }
 @media (max-width: 780px) { footer.site-foot .foot-grid { grid-template-columns: 1fr; } }
@@ -1162,10 +1168,10 @@ footer.site-foot .copy b { color: var(--gold); }
   position: fixed; bottom: 28px; right: 24px; z-index: 900; width: 58px; height: 58px; border-radius: 50%; background: #06C755; box-shadow: 0 6px 22px rgba(6,199,85,.42); display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; border: none; animation: lineFabFloat 3.2s ease-in-out infinite;
 }
 @keyframes lineFabFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.line-fab:hover { animation: none; transform: scale(1.1) translateY(-4px); box-shadow: 0 12px 32px rgba(6,199,85,.56); }
+@media (hover: hover) { .line-fab:hover { animation: none; transform: scale(1.1) translateY(-4px); box-shadow: 0 12px 32px rgba(6,199,85,.56); } }
 .line-fab img { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; }
 .line-fab-tooltip { position: absolute; right: 70px; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; padding: 6px 13px; border-radius: var(--r-full); opacity: 0; pointer-events: none; transition: opacity .2s; letter-spacing: .3px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
-.line-fab:hover .line-fab-tooltip { opacity: 1; }
+@media (hover: hover) { .line-fab:hover .line-fab-tooltip { opacity: 1; } }
 .line-fab-pulse { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: rgba(6,199,85,.35); animation: fabPulse 2.6s ease-out infinite; }
 @keyframes fabPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
 @media (max-width: 480px) { .line-fab { bottom: 18px; right: 14px; width: 52px; height: 52px; } .line-fab-pulse { width: 52px; height: 52px; } .line-fab-tooltip { display: none; } }
@@ -1175,12 +1181,13 @@ footer.site-foot .copy b { color: var(--gold); }
 @keyframes progressShimmer { 0% { background-position: 0% 0%; } 100% { background-position: 200% 0%; } }
 
 .hbtn:active, .tab-btn:active, .join-btn:active, .syllabus-btn:active { transform: scale(0.96) !important; transition: transform .1s ease !important; }
+button:active, .btn:active, .bc-cta:active, .cta-btn:active, .mmitem:active, .modal-close:active { transform: scale(0.97); }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--teal), var(--gold)); border-radius: 20px; }
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--gold), var(--teal)); }
+@media (hover: hover) { ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--gold), var(--teal)); } }
 
 @media print {
   .tabnav, .units, .line-fab, .modal-overlay { display: none; }
@@ -1220,7 +1227,7 @@ footer.site-foot .copy b { color: var(--gold); }
   border-radius: var(--r-lg); padding: 24px 16px 20px; text-align: center;
   transition: transform .25s, box-shadow .25s;
 }
-.fac-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+@media (hover: hover) { .fac-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); } }
 .fac-group.pm  .fac-card { border-top-color: var(--gold); }
 .fac-group.lec .fac-card { border-top-color: var(--teal); }
 .fac-group.ta  .fac-card { border-top-color: var(--navy); }
@@ -1251,6 +1258,7 @@ footer.site-foot .copy b { color: var(--gold); }
   font-size: 12px; color: var(--muted); margin-top: 12px; padding-top: 11px;
   border-top: 1px dashed var(--line-soft); line-height: 1.65;
 }
+.fac-card .fc-teach { font-size: 12.5px; color: var(--ink-soft); margin-top: 8px; line-height: 1.6; }
 .fac-badge {
   display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700;
   padding: 3px 12px; border-radius: var(--r-full);
@@ -1274,10 +1282,10 @@ footer.site-foot .copy b { color: var(--gold); }
 #introOverlay{position:fixed;inset:0;z-index:9999;background:#14110f;display:none}
 #introOverlay.show{display:block}
 #introFrame{width:100%;height:100%;border:0;display:block}
-#introSkip{position:fixed;top:16px;right:18px;z-index:10000;background:rgba(255,255,255,.12);
+#introSkip{position:fixed;top:44px;right:18px;z-index:10000;background:rgba(255,255,255,.12);
   color:#f5efe7;border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:99px;
   font-size:14px;cursor:pointer;font-family:inherit}
-#introSkip:hover{background:rgba(210,105,30,.35)}
+@media (hover: hover) { #introSkip:hover{background:rgba(210,105,30,.35)} }
 </style>
 </head>
 <body>
@@ -1286,10 +1294,10 @@ footer.site-foot .copy b { color: var(--gold); }
 
 
 
-<!-- ===== #home 開場動畫覆蓋層（iframe 載入原始範本 assets/intro/opening.html；每 session 只播一次） ===== -->
-<div id="introOverlay" aria-hidden="true">
+<!-- ===== #home 開場動畫覆蓋層（iframe 載入 assets/intro/opening.html；只在按下首屏「播放開場影片」時開啟） ===== -->
+<div id="introOverlay" role="dialog" aria-modal="true" aria-label="開場影片" aria-hidden="true">
   <iframe id="introFrame" title="開場動畫" src="about:blank"></iframe>
-  <button id="introSkip" type="button">略過開場 ✕</button>
+  <button id="introSkip" type="button">關閉影片 ✕</button>
 </div>
 
 <div class="units">
@@ -1333,33 +1341,33 @@ footer.site-foot .copy b { color: var(--gold); }
     <div class="wrap">
       <span class="tag">ITRI 服務系統科技中心 DNA ｜ 115-116年度強化服務業人才韌性 ｜ 116 年度 · 智慧營運班</span>
       <h1><span class="hl">智慧營運生態系推手：</span><br><span class="sub">從技術輔導輸出</span><br><em class="t sub">邁向 <em>育</em>・<em>合</em>・<em class="t">用</em>・<em class="t">好</em>。</em></h1>
-      <p class="lead">工研院服務系統科技中心,從技術輔導輸出,到<b>人才培育、技術落地、產業升級</b>的<b>統合進化</b>。<br>
-        以本課程構建出屬於工研院服務系統科技中心 DNA 的<b>智慧營運人才修煉場</b> — 以<b>智慧物流為核心關鍵</b>、以<b>營運優化為目的</b>,<br>
-        為流通服務業邁向<b>數位 × 永續雙軸轉型</b>努力 — 邀廠商、有志青年一同來參與,共學共好!</p>
+      <p class="lead">工研院服務系統科技中心，從技術輔導輸出，到<b>人才培育、技術落地、產業升級</b>的<b>統合進化</b>。<br>
+        以本課程構建出屬於工研院服務系統科技中心 DNA 的<b>智慧營運人才修煉場</b> — 以<b>智慧物流為核心關鍵</b>、以<b>營運優化為目的</b>，<br>
+        為流通服務業邁向<b>數位 × 永續雙軸轉型</b>努力 — 邀廠商、有志青年一同來參與，共學共好！</p>
       <div class="ctas">
         <button class="hbtn primary" data-jump="vendor">廠商合作說明 →</button>
         <button class="hbtn secondary" data-jump="student">招生培育說明 →</button>
-        <a href="#manifesto" class="hbtn ghost">先看核心理念</a>
+        <button type="button" class="play-link js-play-intro" aria-haspopup="dialog">▶ 播放開場影片</button>
       </div>
       
       <div class="hero-stats" aria-label="課程重要數據">
         <div class="stat-card">
-          <span class="counter" data-target="240">0</span>
+          <span class="counter" data-target="240">240</span>
           <span class="s-unit">小時</span>
           <span class="s-label">全額補助課程</span>
         </div>
         <div class="stat-card">
-          <span class="counter" data-target="50000" data-prefix="$">0</span>
+          <span class="counter" data-target="50000" data-prefix="$">$50,000</span>
           <span class="s-unit">NT$</span>
           <span class="s-label">完訓獎勵金</span>
         </div>
         <div class="stat-card">
-          <span class="counter" data-target="30">0</span>
+          <span class="counter" data-target="30">30</span>
           <span class="s-unit">年</span>
           <span class="s-label">物流 × 營運研究經驗</span>
         </div>
         <div class="stat-card">
-          <span class="counter" data-target="75" data-suffix="%">0</span>
+          <span class="counter" data-target="75" data-suffix="%">75%</span>
           <span class="s-unit">目標</span>
           <span class="s-label">就業媒合率</span>
         </div>
@@ -1370,21 +1378,21 @@ footer.site-foot .copy b { color: var(--gold); }
   <section class="block manifesto" id="manifesto">
     <div class="wrap">
       <div class="eyebrow gold sr">ITRI DNA · 核心宣言</div>
-      <h2 class="section-title sr sr-d1">工研院服務系統科技中心的<em>下一步</em>:<br>從技術輔導輸出,到<em class="teal">統合進化</em>的智慧生態系推手。</h2>
-      <p class="section-lead sr sr-d2">過去工研院以「技術輔導 × 輸出產業」為機構使命。<b>面對 AI 時代與流通服務業的雙軸轉型(數位 DX × 永續 SX),我們再進一步</b> — 把成功經驗的方法論,化為一座<b>人才修煉場</b>,讓人才培育、技術落地、產業升級三者統合並進,成為產業的<b>智慧生態系推手</b>。</p>
+      <h2 class="section-title sr sr-d1">工研院服務系統科技中心的<em>下一步</em>：<br>從技術輔導輸出，到<em class="teal">統合進化</em>的智慧生態系推手。</h2>
+      <p class="section-lead sr sr-d2">過去工研院以「技術輔導 × 輸出產業」為機構使命。<b>面對 AI 時代與流通服務業的雙軸轉型(數位 DX × 永續 SX)，我們再進一步</b> — 把成功經驗的方法論，化為一座<b>人才修煉場</b>，讓人才培育、技術落地、產業升級三者統合並進，成為產業的<b>智慧生態系推手</b>。</p>
       <div class="manifesto-quote sr sr-d3">
-        <p>「工研院服務系統科技中心的<b>下一步</b>:<br>
-          從 <b>技術輔導輸出</b>,到 <b>人才培育、技術落地、產業升級</b> 的 <em>統合進化</em>,<br>
+        <p>「工研院服務系統科技中心的<b>下一步</b>：<br>
+          從 <b>技術輔導輸出</b>，到 <b>人才培育、技術落地、產業升級</b> 的 <em>統合進化</em>，<br>
           成為 <em>育合用好</em> 的 <b>智慧生態系推手</b>。<br>
-          藉由本課程,構建出屬於工研院服務系統科技中心 DNA 的<b>智慧營運人才修煉場</b>,<br>
-          為產業邁向雙軸轉型努力 — 邀請廠商、有志青年一同來參與,<em>共學共好!</em>」</p>
+          藉由本課程，構建出屬於工研院服務系統科技中心 DNA 的<b>智慧營運人才修煉場</b>，<br>
+          為產業邁向雙軸轉型努力 — 邀請廠商、有志青年一同來參與，<em>共學共好！</em>」</p>
         <div class="sig">— 工研院服務系統科技中心 · 智慧營運人才培育專案</div>
       </div>
 
       <div class="step-flow-band sr" style="margin-top:28px;line-height:1.9;">
-        <b>115 年度 · 智慧物流班</b> → <b>116 年度 · 智慧營運班</b>:名稱升級,初衷不變。<br>
-        <b>智慧物流是智慧營運的核心關鍵</b> — 物流是高度整合的活動,串起人、貨、場、車、路;<br>
-        而智慧物流的目的,從來就是 <b>營運優化</b>:QCD(品質、成本、交期)＋ 碳(Carbon)。
+        <b>115 年度 · 智慧物流班</b> → <b>116 年度 · 智慧營運班</b>：名稱升級，初衷不變。<br>
+        <b>智慧物流是智慧營運的核心關鍵</b> — 物流是高度整合的活動，串起人、貨、場、車、路；<br>
+        而智慧物流的目的，從來就是 <b>營運優化</b>：QCD(品質、成本、交期)＋ 碳(Carbon)。
       </div>
     </div>
   </section>
@@ -1392,8 +1400,8 @@ footer.site-foot .copy b { color: var(--gold); }
   <section class="block four-step">
     <div class="wrap">
       <div class="eyebrow gold sr">FOUR-STAGE FLYWHEEL · 四階段飛輪</div>
-      <h2 class="section-title sr sr-d1"><em>育</em> → <em class="teal">合</em> → <em>用</em> → <em class="teal">好</em>:<br>一條從培育到共好的完整價值鏈。</h2>
-      <p class="section-lead sr sr-d2">每一階段都有清楚的角色與產出。培育是起點,共好是終點,中間靠媒合與應用串接 — 這是一條飛輪,不是線性流程。</p>
+      <h2 class="section-title sr sr-d1"><em>育</em> → <em class="teal">合</em> → <em>用</em> → <em class="teal">好</em>：<br>一條從培育到共好的完整價值鏈。</h2>
+      <p class="section-lead sr sr-d2">每一階段都有清楚的角色與產出。培育是起點，共好是終點，中間靠媒合與應用串接 — 這是一條飛輪，不是線性流程。</p>
 
       <div class="step-grid">
         <div class="step-cell sr sr-d1">
@@ -1401,32 +1409,32 @@ footer.site-foot .copy b { color: var(--gold); }
           <div class="step-ch">育</div>
           <div class="step-en">DEVELOP</div>
           <div class="step-name">培育新血 + 廠商中階幹部</div>
-          <div class="step-who">▸ 主導:ITRI × AIBILA Lab.</div>
-          <p class="step-desc">240 hr 全額補助課程,<b>新血</b>學員學 AI 技術與以物流為核心的營運優化方法,<b>廠商派遣中階幹部</b>於第二階段(W4–W6)進場提供情境與公司背景,雙向理解。</p>
+          <div class="step-who">▸ 主導：ITRI × AIBILA Lab.</div>
+          <p class="step-desc">240 hr 全額補助課程，<b>新血</b>學員學 AI 技術與以物流為核心的營運優化方法，<b>廠商派遣中階幹部</b>於第二階段(W4–W6)進場提供情境與公司背景，雙向理解。</p>
         </div>
         <div class="step-cell sr sr-d2">
           <div class="step-num">STAGE 02</div>
           <div class="step-ch">合</div>
           <div class="step-en">MATCH</div>
           <div class="step-name">媒合學員與廠商</div>
-          <div class="step-who">▸ 主導:ITRI 服務系統科技中心</div>
-          <p class="step-desc">Demo Day 公開發表 + 次日企業就業媒合會,媒合<b>「中階幹部 + 新血」</b>共同進入廠商成立公司內<b>智慧營運優化小組</b>。</p>
+          <div class="step-who">▸ 主導：ITRI 服務系統科技中心</div>
+          <p class="step-desc">Demo Day 公開發表 + 次日企業就業媒合會，媒合<b>「中階幹部 + 新血」</b>共同進入廠商成立公司內<b>智慧營運優化小組</b>。</p>
         </div>
         <div class="step-cell sr sr-d3">
           <div class="step-num">STAGE 03</div>
           <div class="step-ch">用</div>
           <div class="step-en">APPLY</div>
           <div class="step-name">資服業者提供基建</div>
-          <div class="step-who">▸ 主導:ITRI 相關資服夥伴</div>
-          <p class="step-desc">ITRI 推薦資服業者提供 <b>WMS / TMS / OMS</b> 等基礎系統,搭起穩定的資訊架構,讓 AI/BI 有資料地基可依附。</p>
+          <div class="step-who">▸ 主導：ITRI 相關資服夥伴</div>
+          <p class="step-desc">ITRI 推薦資服業者提供 <b>WMS / TMS / OMS</b> 等基礎系統，搭起穩定的資訊架構，讓 AI/BI 有資料地基可依附。</p>
         </div>
         <div class="step-cell sr sr-d4">
           <div class="step-num">STAGE 04</div>
           <div class="step-ch">好</div>
           <div class="step-en">CO-CREATE</div>
           <div class="step-name">客製優化 · 創造價值</div>
-          <div class="step-who">▸ 主導:廠商內部小組</div>
-          <p class="step-desc">「中階幹部 + 新血」內部小組與資服業者合作,把 <b>AI、BI 落實解決問題、創造價值</b>。完訓後若需大型落地,可回找 ITRI 與資服夥伴實建。</p>
+          <div class="step-who">▸ 主導：廠商內部小組</div>
+          <p class="step-desc">「中階幹部 + 新血」內部小組與資服業者合作，把 <b>AI、BI 落實解決問題、創造價值</b>。完訓後若需大型落地，可回找 ITRI 與資服夥伴實建。</p>
         </div>
       </div>
 
@@ -1439,8 +1447,8 @@ footer.site-foot .copy b { color: var(--gold); }
   <section class="block triad">
     <div class="wrap">
       <div class="eyebrow gold sr">THREE-PARTY MATRIX · 三方角色</div>
-      <h2 class="section-title sr sr-d1">三方共建,<em>缺一不可</em>。</h2>
-      <p class="section-lead sr sr-d2">本案不是單向培訓,而是三方協作。<b>用人廠商、有志學員、培育單位</b>各帶各的資產進場,各拿各的價值離場 — 才能撐起一條可持續的飛輪。</p>
+      <h2 class="section-title sr sr-d1">三方共建，<em>缺一不可</em>。</h2>
+      <p class="section-lead sr sr-d2">本案不是單向培訓，而是三方協作。<b>用人廠商、有志學員、培育單位</b>各帶各的資產進場，各拿各的價值離場 — 才能撐起一條可持續的飛輪。</p>
 
       <div class="triad-grid">
         <div class="triad-card A sr sr-d1">
@@ -1448,12 +1456,12 @@ footer.site-foot .copy b { color: var(--gold); }
           <h3>用人廠商</h3>
           <div class="tc-sub">流通服務業(物流 / 批發 / 零售 / 電商 / 連鎖) · 企業物流 · 資服 · 設備業</div>
           <ul>
-            <li><b>帶入</b>:真實營運痛點 + 中階幹部 1-2 名於第二階段(W4–W6)進場</li>
-            <li><b>帶走</b>:Demo Day 營運優化專題成果 + 媒合 1-3 名智慧營運優化工程師</li>
-            <li><b>角色定位</b>:出題者 + 業師 + 雇主</li>
-            <li><b>長期收益</b>:公司內<b>智慧營運優化小組</b>常駐戰力</li>
+            <li><b>帶入</b>：真實營運痛點 + 中階幹部 1-2 名於第二階段(W4–W6)進場</li>
+            <li><b>帶走</b>：Demo Day 營運優化專題成果 + 媒合 1-3 名智慧營運優化工程師</li>
+            <li><b>角色定位</b>：出題者 + 業師 + 雇主</li>
+            <li><b>長期收益</b>：公司內<b>智慧營運優化小組</b>常駐戰力</li>
           </ul>
-          <div class="tc-foot">起薪建議:優於原職務平均薪資（媒合成功後）</div>
+          <div class="tc-foot">起薪建議：優於原職務平均薪資（媒合成功後）</div>
         </div>
 
         <div class="triad-card B sr sr-d2">
@@ -1461,10 +1469,10 @@ footer.site-foot .copy b { color: var(--gold); }
           <h3>有志學員</h3>
           <div class="tc-sub">新血為主 + 廠商中階幹部協作</div>
           <ul>
-            <li><b>帶入</b>:240 hr 全勤 + 願意動手解問題的心</li>
-            <li><b>帶走</b>:最高 5 萬獎勵金 + 「智慧營運優化工程師」對外職稱 + 媒合就業</li>
-            <li><b>角色定位</b>:解題者 + 工具操作者 + 未來內部 AI/BI 推動人</li>
-            <li><b>不限</b>:科系與背景 — 非資訊背景反而是優勢</li>
+            <li><b>帶入</b>：240 hr 全勤 + 願意動手解問題的心</li>
+            <li><b>帶走</b>：最高 5 萬獎勵金 + 「智慧營運優化工程師」對外職稱 + 媒合就業</li>
+            <li><b>角色定位</b>：解題者 + 工具操作者 + 未來內部 AI/BI 推動人</li>
+            <li><b>不限</b>：科系與背景 — 非資訊背景反而是優勢</li>
           </ul>
           <div class="tc-foot">兩階段完訓最高 5 萬(2 萬 + 3 萬)+ 媒合就業</div>
         </div>
@@ -1474,10 +1482,10 @@ footer.site-foot .copy b { color: var(--gold); }
           <h3>ITRI / 科大AIBILA</h3>
           <div class="tc-sub">工研院服務系統科技中心 × 臺中科大、龍華科大、健行科大</div>
           <ul>
-            <li><b>帶入</b>:VMDA × iPAS 職能基準 + 30 年物流與營運 know-how + 教研架構</li>
-            <li><b>帶走</b>:培育成果 + 業界口碑 + 後續落地專案輸出</li>
-            <li><b>角色定位</b>:方法論提供者 + 主訓單位 + 媒合中介</li>
-            <li><b>後續銜接</b>:完訓後若需大型落地,可回找 ITRI 與資服夥伴</li>
+            <li><b>帶入</b>：VMDA × iPAS 職能基準 + 30 年物流與營運 know-how + 教研架構</li>
+            <li><b>帶走</b>：培育成果 + 業界口碑 + 後續落地專案輸出</li>
+            <li><b>角色定位</b>：方法論提供者 + 主訓單位 + 媒合中介</li>
+            <li><b>後續銜接</b>：完訓後若需大型落地，可回找 ITRI 與資服夥伴</li>
           </ul>
           <div class="tc-foot">沈瑞婷副組長領軍 · 學界／業界講師 合授</div>
         </div>
@@ -1488,8 +1496,8 @@ footer.site-foot .copy b { color: var(--gold); }
   <section class="block birth">
     <div class="wrap">
       <div class="eyebrow gold sr">BIRTH PATH · 誕生路徑</div>
-      <h2 class="section-title sr sr-d1">「<em>智慧營運優化小組</em>」<br>從廠商說明會,一路走到公司內常駐戰力。</h2>
-      <p class="section-lead sr sr-d2">本案的終局不是「培訓結束」,而是<b>每家認同的廠商長出一支內部小組</b>,把 AI/BI 持續落實到日常營運。下面是這條路徑的五個關鍵節點。</p>
+      <h2 class="section-title sr sr-d1">「<em>智慧營運優化小組</em>」<br>從廠商說明會，一路走到公司內常駐戰力。</h2>
+      <p class="section-lead sr sr-d2">本案的終局不是「培訓結束」，而是<b>每家認同的廠商長出一支內部小組</b>，把 AI/BI 持續落實到日常營運。下面是這條路徑的五個關鍵節點。</p>
 
       <div class="birth-tl sr sr-d3">
         <div class="birth-step">
@@ -1520,7 +1528,7 @@ footer.site-foot .copy b { color: var(--gold); }
       </div>
 
       <div class="birth-foot sr">
-        所以從<em>廠商說明會</em>開始,就需要廠商有<em>認知</em>。找到<em>認同</em>的廠商後進行培育,<br>成果最好就能具有<em>實戰力</em> — 完訓後若需大型落地轉型,再找 ITRI 或資服業者實建。
+        所以從<em>廠商說明會</em>開始，就需要廠商有<em>認知</em>。找到<em>認同</em>的廠商後進行培育，<br>成果最好就能具有<em>實戰力</em> — 完訓後若需大型落地轉型，再找 ITRI 或資服業者實建。
       </div>
     </div>
   </section>
@@ -1529,7 +1537,7 @@ footer.site-foot .copy b { color: var(--gold); }
     <div class="wrap">
       <div class="eyebrow gold sr">FACULTY · 師資陣容</div>
       <h2 class="section-title sr sr-d1">產學雙引擎 — 工研院服科中心 <em>×</em> 科大 <em class="teal">AIBILA</em> 專業師資</h2>
-      <p class="section-lead sr sr-d2">第一階段 120h 學界把<b>方法論</b>講透,第二階段 120h 工研院帶<b>擬真題專案</b>做到可執行並驗證 — 一套把人才從「學得會」帶到「做得出」的師資配置。</p>
+      <p class="section-lead sr sr-d2">第一階段 120h 學界把<b>方法論</b>講透，第二階段 120h 工研院帶<b>擬真題專案</b>做到可執行並驗證 — 一套把人才從「學得會」帶到「做得出」的師資配置。</p>
 
       <!-- 產學雙 PM -->
       <div class="fac-group pm sr">
@@ -1544,6 +1552,7 @@ footer.site-foot .copy b { color: var(--gold); }
             <div class="fc-role">班主任</div>
             <div class="fc-unit">工研院服科中心 副組長</div>
             <div class="fc-skill">數位雙生．資料視覺化．資料探勘．流程設計</div>
+            <div class="fc-teach">課程後段也由她親自授課，主題是數位雙生與資料視覺化。</div>
           </div>
         </div>
         <div class="fac-grid trio">
@@ -1675,7 +1684,6 @@ footer.site-foot .copy b { color: var(--gold); }
         </div>
       </div>
 
-      <p class="fac-foot sr">對外校名一律「臺中科大」 · 完訓對外職稱「智慧營運優化工程師」 · 沈瑞婷副組長亦於後段授課（數位雙生／資料視覺化）,對外以班主任呈現。</p>
     </div>
   </section>
 
@@ -1683,14 +1691,14 @@ footer.site-foot .copy b { color: var(--gold); }
     <div class="wrap">
       <div class="cta-card vendor sr sr-d1">
         <div class="cta-tag">► 您是廠商</div>
-        <h3>想了解如何派幹部進場、出真題、媒合人才?</h3>
+        <h3>想了解如何派幹部進場、出真題、媒合人才？</h3>
         <p>看 4W、兩個重要認知、工研院 DNA 三證據、選育留 × 用 — 並於頁尾填寫廠商說明會報名表單。</p>
         <button class="cta-btn" data-jump="vendor">進入廠商合作說明 →</button>
       </div>
       <div class="cta-card student sr sr-d2">
         <div class="cta-tag">► 您是學員</div>
-        <h3>想參加 240 hr 全額補助課程、成為智慧營運優化工程師?</h3>
-        <p>看四問、誰適合、獎勵與薪資、課程架構、FAQ。<b>116 年度中部班 / 北部班同步招生,報名即將開放</b>。</p>
+        <h3>想參加 240 hr 全額補助課程、成為智慧營運優化工程師？</h3>
+        <p>看四問、誰適合、獎勵與薪資、課程架構、FAQ。<b>116 年度中部班 / 北部班同步招生，報名即將開放</b>。</p>
         <button class="cta-btn" data-jump="student">進入招生培育說明 →</button>
       </div>
     </div>
@@ -1702,8 +1710,8 @@ footer.site-foot .copy b { color: var(--gold); }
     <div class="wrap">
       <div class="v-eyebrow">CORPORATE BRIEFING ｜ 廠商合作說明會</div>
       <div class="v-badge">🏛 系列中由工研院開課</div>
-      <h1>不是再多一個 AI 工程師,<br>是您現場需要的 <em>智慧營運優化工程師</em>。</h1>
-      <p class="deck"><b>工研院服務系統科技中心自辦「智慧營運-青年AI實戰養成班:AI 賦能營運優化(流通服務業)」</b>。以智慧物流為核心、營運優化為目的;240 小時、政府全額補助、業師命題、Demo Day 公開發表並媒合就業 — 一場為「能用、有用」設計的特訓。</p>
+      <h1>不是再多一個 AI 工程師，<br>是您現場需要的 <em>智慧營運優化工程師</em>。</h1>
+      <p class="deck"><b>工研院服務系統科技中心自辦「智慧營運-青年AI實戰養成班：AI 賦能營運優化(流通服務業)」</b>。以智慧物流為核心、營運優化為目的；240 小時、政府全額補助、業師命題、Demo Day 公開發表並媒合就業 — 一場為「能用、有用」設計的特訓。</p>
       <div class="v-meta">
         <div><span class="label">中部班(臺中科大)</span><span class="value">116 / 06 / 28 — 08 / 13</span></div>
         <div><span class="label">北部班(龍華科大)</span><span class="value">116 / 07 / 19 — 09 / 03</span></div>
@@ -1719,7 +1727,7 @@ footer.site-foot .copy b { color: var(--gold); }
       <div class="bc-body">
         <div class="bc-tag">DECISION-MAKER BRIEFING · 招用留轉 4 痛 × 育合用好 4 解方</div>
         <h3>致廠商決策者 — 30 秒看懂本案合作要點</h3>
-        <p><b>4 道痛點 → 1 條飛輪</b>。以「育・合・用・好」四階段,一對一回應企業 AI 時代的人才轉型挑戰。</p>
+        <p><b>4 道痛點 → 1 條飛輪</b>。以「育・合・用・好」四階段，一對一回應企業 AI 時代的人才轉型挑戰。</p>
       </div>
       <div class="bc-cta-stack">
         <a class="bc-cta" href="pain-solution/vendor_116.html" target="_blank" rel="noopener">看完整痛點解方頁(116)</a>
@@ -1735,16 +1743,16 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num">01</div>
         <div>
           <div class="tag">WHY NOW · 為什麼是這個班、這個時代</div>
-          <h2>AI 時代亟需的不是工具,而是 4 個 W。</h2>
+          <h2>AI 時代亟需的不是工具，而是 4 個 W。</h2>
         </div>
       </div>
-      <p class="section-lead sr sr-d1">在「高學歷卻沒能力」的教育怪象下,產業界與新世代技職人才,在 AI 時代亟需一場知道<b>「為何學、學什麼、如何學、學完如何發揮」</b>的特訓 — 而不只是教 AI 工具。</p>
+      <p class="section-lead sr sr-d1">在「高學歷卻沒能力」的教育怪象下，產業界與新世代技職人才，在 AI 時代亟需一場知道<b>「為何學、學什麼、如何學、學完如何發揮」</b>的特訓 — 而不只是教 AI 工具。</p>
 
       <div class="w4-grid sr sr-d2">
         <div class="cell">
           <div class="w-letter">WHY</div>
           <div class="w-zh">為何學</div>
-          <p class="w-desc">D1 從 BMC × VPC 切入營運優化 — 學的不是工具,是<b>解問題的思維</b>。</p>
+          <p class="w-desc">D1 從 BMC × VPC 切入營運優化 — 學的不是工具，是<b>解問題的思維</b>。</p>
         </div>
         <div class="cell">
           <div class="w-letter">WHAT</div>
@@ -1754,7 +1762,7 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="cell dark">
           <div class="w-letter">HOW</div>
           <div class="w-zh">如何學</div>
-          <p class="w-desc">GenAI 構想 → Orange3 視覺化 → VS Code + Claude Code。<b>AI 是方法,不是結果/目的。</b></p>
+          <p class="w-desc">GenAI 構想 → Orange3 視覺化 → VS Code + Claude Code。<b>AI 是方法，不是結果/目的。</b></p>
         </div>
         <div class="cell">
           <div class="w-letter">SO WHAT</div>
@@ -1764,8 +1772,8 @@ footer.site-foot .copy b { color: var(--gold); }
       </div>
 
       <div class="why-closer sr sr-d3">
-        <p>我們以<b>智慧物流為核心關鍵</b>,乃因 <b>物流是高度整合的活動,物流供應鏈是產業韌性的重要基石</b>;而智慧物流的目的,正是<b>營運優化</b> — 目標已由 QCD 擴展為 <b>QCD ＋ 碳</b>。</p>
-        <div class="punch">本班培育的是以智慧物流為核心的 <em>智慧營運優化工程師!</em></div>
+        <p>我們以<b>智慧物流為核心關鍵</b>，乃因 <b>物流是高度整合的活動，物流供應鏈是產業韌性的重要基石</b>；而智慧物流的目的，正是<b>營運優化</b> — 目標已由 QCD 擴展為 <b>QCD ＋ 碳</b>。</p>
+        <div class="punch">本班培育的是以智慧物流為核心的 <em>智慧營運優化工程師！</em></div>
       </div>
     </div>
   </section>
@@ -1776,15 +1784,15 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num">02</div>
         <div>
           <div class="tag">TWO GAPS · 產業現實</div>
-          <h2>兩個重要認知,撐起了這個班。</h2>
+          <h2>兩個重要認知，撐起了這個班。</h2>
         </div>
       </div>
 
       <div class="gap-grid">
         <div class="gap-card major sr sr-d1">
           <div class="gap-tag">認知1 · 重中之重</div>
-          <h3>有「用」,才是價值。</h3>
-          <p>企業要的不只是「會寫 Python 的人」,而是站在現場、把痛點翻譯成資料問題、再用 AI/BI 工具落地的人 — 也就是<b>「能用、有用」的人才</b>。</p>
+          <h3>有「用」，才是價值。</h3>
+          <p>企業要的不只是「會寫 Python 的人」，而是站在現場、把痛點翻譯成資料問題、再用 AI/BI 工具落地的人 — 也就是<b>「能用、有用」的人才</b>。</p>
           <ul>
             <li>純技術人才看不懂現場 KPI</li>
             <li>純現場人才不會做資料 / AI</li>
@@ -1794,7 +1802,7 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="gap-card minor sr sr-d2">
           <div class="gap-tag">認知2</div>
           <h3>AI 人才 ≠ 流通營運人才。</h3>
-          <p>目前 AI 人才對物流與流通營運現場不熟悉,有技術卻難以融入現場 — <b>240 小時正是廠商 × 學員相互了解的好時機</b>。</p>
+          <p>目前 AI 人才對物流與流通營運現場不熟悉，有技術卻難以融入現場 — <b>240 小時正是廠商 × 學員相互了解的好時機</b>。</p>
           <ul>
             <li>流通服務業(物流倉儲 / 批發零售 / 電商與全通路)+ 企業物流</li>
             <li>支援性產業(流通資服業 / 物流設備 / 顧問業)</li>
@@ -1814,23 +1822,23 @@ footer.site-foot .copy b { color: var(--gold); }
           <h2>工研院攜手學界，把方法論帶到產業現場。</h2>
         </div>
       </div>
-      <p class="section-lead sr sr-d1">本班是「青年 AI 實戰養成班」系列中,<b>由工研院開課</b>的智慧營運班。三個 DNA 證據,撐起這個獨家身份。</p>
+      <p class="section-lead sr sr-d1">本班是「青年 AI 實戰養成班」系列中，<b>由工研院開課</b>的智慧營運班。三個 DNA 證據，撐起這個獨家身份。</p>
 
       <div class="dna-row">
         <div class="dna-card sr sr-d1">
           <div class="roman">I</div>
           <h4>執行主體是工研院</h4>
-          <p>工研院服務系統科技中心 <b>沈瑞婷副組長</b>率工程師團隊執掌教研架構與企業專題媒合,延續工研院長期累積的「物流技術 × 營運優化 × 業界導入」實戰經驗。</p>
+          <p>工研院服務系統科技中心 <b>沈瑞婷副組長</b>率工程師團隊執掌教研架構與企業專題媒合，延續工研院長期累積的「物流技術 × 營運優化 × 業界導入」實戰經驗。</p>
         </div>
         <div class="dna-card sr sr-d2">
           <div class="roman">II</div>
           <h4>方法論源自工研院傳統</h4>
-          <p><b>陳志騰 (Allen) 30 年前剛畢業即進入工研院從事物流研究</b>,經學、做、教的歷練,統整出 <b>VMDA 的三支柱方法論(本體、資訊、決策)</b> — 皆延伸自工研院傳統。</p>
+          <p><b>陳志騰 (Allen) 30 年前剛畢業即進入工研院從事物流研究</b>，經學、做、教的歷練，統整出 <b>VMDA 的三支柱方法論(本體、資訊、決策)</b> — 皆延伸自工研院傳統。</p>
         </div>
         <div class="dna-card sr sr-d3">
           <div class="roman">III</div>
           <h4>業界專案為核心</h4>
-          <p>工研院以「協助廠商解決真實問題」為機構使命。本班第二階段(W4–W6)由實務講師提供擬真題專案,對接流通業真實營運痛點,<b>Demo Day 對外發表並於次日舉辦企業就業媒合會</b>。</p>
+          <p>工研院以「協助廠商解決真實問題」為機構使命。本班第二階段(W4–W6)由實務講師提供擬真題專案，對接流通業真實營運痛點，<b>Demo Day 對外發表並於次日舉辦企業就業媒合會</b>。</p>
         </div>
       </div>
     </div>
@@ -1845,13 +1853,13 @@ footer.site-foot .copy b { color: var(--gold); }
           <h2>115 年度說明會回放 + 全程開放的諮詢社群。</h2>
         </div>
       </div>
-      <p class="section-lead sr sr-d1"><b>116 年度廠商說明會場次將另行公告</b>;以下先提供 115 年度說明會回放供參考。<b>沒趕上、想再追問、想揪同事討論</b> — 都歡迎隨時加入「課程諮詢社群」線上留言互動,我們會持續回覆並更新資訊。</p>
+      <p class="section-lead sr sr-d1"><b>116 年度廠商說明會場次將另行公告</b>；以下先提供 115 年度說明會回放供參考。<b>沒趕上、想再追問、想揪同事討論</b> — 都歡迎隨時加入「課程諮詢社群」線上留言互動，我們會持續回覆並更新資訊。</p>
 
       <div class="sched-grid sr sr-d2">
         <div class="sched-card">
           <div class="sch-when">REPLAY · 115 年度 · 2026 / 05 / 29 (五) 線上說明會回放</div>
           <h4>線上說明會 · 完整錄影回放</h4>
-          <p>說明會已圓滿結束,以下為當日完整錄影。<br>內容含本案介紹、廠商角色說明、Q&amp;A、現場媒合意向登記。<b>歡迎點閱回看</b>。</p>
+          <p>說明會已圓滿結束，以下為當日完整錄影。<br>內容含本案介紹、廠商角色說明、Q&amp;A、現場媒合意向登記。<b>歡迎點閱回看</b>。</p>
           <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:12px;background:#000;">
             <iframe src="https://www.youtube.com/embed/zHwlqFsaZwY?enablejsapi=1" title="廠商說明會回放" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
           </div>
@@ -1859,7 +1867,7 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="sched-card community">
           <div class="sch-when">OPEN ANYTIME · 全程開放</div>
           <h4>課程諮詢社群</h4>
-          <p>無法即時出席說明會、或會後想持續追問的廠商窗口,歡迎隨時加入社群留言互動。</p>
+          <p>無法即時出席說明會、或會後想持續追問的廠商窗口，歡迎隨時加入社群留言互動。</p>
           <a href="https://reurl.cc/xW4XX5" target="_blank" rel="noopener" class="join-btn">點此加入諮詢社群 →</a>
         </div>
       </div>
@@ -1885,7 +1893,7 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num">05</div>
         <div>
           <div class="tag">REGISTRATION · 廠商說明會報名 / 合作意願表</div>
-          <h2 style="color:#fff;">填一份表單,我們聯絡您。</h2>
+          <h2 style="color:#fff;">填一份表單，我們聯絡您。</h2>
         </div>
       </div>
       <p class="section-lead sr sr-d1" style="color:rgba(255,255,255,.85);">表單包含 <b style="color:var(--gold);">公司基本資料 · 聯絡人 · 出席場次 · 合作層級意願 · 真實出題意向 · 公司簡介 / 痛點附件上傳</b>。預估填寫時間 5–8 分鐘。</p>
@@ -1901,7 +1909,7 @@ footer.site-foot .copy b { color: var(--gold); }
       </div>
 
       <div class="form-note sr">
-        <b>📎 資料保護聲明:</b>本表單蒐集之公司資料僅用於「青年 AI 實戰養成班 · 智慧營運班」廠商合作媒合用途,由工研院服務系統科技中心保管,不對外揭露。詳見資料蒐集告知聲明。
+        <b>📎 資料保護聲明：</b>本表單蒐集之公司資料僅用於「青年 AI 實戰養成班 · 智慧營運班」廠商合作媒合用途，由工研院服務系統科技中心保管，不對外揭露。詳見資料蒐集告知聲明。
       </div>
     </div>
   </section>
@@ -1911,12 +1919,12 @@ footer.site-foot .copy b { color: var(--gold); }
   <header class="hero-student">
     <div class="wrap">
       <span class="s-tag">強化服務業人才韌性 · 116 年度智慧營運班 · 工研院 DNA 的實戰課程</span>
-      <h1>學歷夠了,<br>但你對自己<em>有信心</em>嗎?</h1>
+      <h1>學歷夠了，<br>但你對自己<em>有信心</em>嗎？</h1>
       <div class="slogan"><b>就業即戰力</b><i>·</i><u>擺脫不自信</u></div>
-      <p class="lead">我們不問你的科系,也不要求你會 Python;<br>
-        我們只問你願不願意,把 240 小時當作一場對自己承諾的兌現 ──<br>
-        完訓時,你將拿到 <strong>最高 5 萬獎勵金</strong>,取得 本課程之 <strong>「智慧營運優化工程師」</strong>培訓證書。<br>
-        <strong>媒合成功後</strong>,廠商將以<strong>優於你培訓前之起薪</strong>來肯定你的技術價值。</p>
+      <p class="lead">我們不問你的科系，也不要求你會 Python；<br>
+        我們只問你願不願意，把 240 小時當作一場對自己承諾的兌現 ──<br>
+        完訓時，你將拿到 <strong>最高 5 萬獎勵金</strong>，取得 本課程之 <strong>「智慧營運優化工程師」</strong>培訓證書。<br>
+        <strong>媒合成功後</strong>，廠商將以<strong>優於你培訓前之起薪</strong>來肯定你的技術價值。</p>
       <div class="s-meta">
         <span>📍 中部班 臺中科大 · 北部班 龍華科大</span>
         <span>⏱ 240 小時 (120 次產業 AI 應用 + 120 企業專題實作)</span>
@@ -1936,7 +1944,7 @@ footer.site-foot .copy b { color: var(--gold); }
       <div class="bc-body">
         <div class="bc-tag" style="color:var(--teal-deep);">STUDENT BRIEFING · 學深撐轉 4 痛 × 育合用好 4 解方</div>
         <h3>致 18-35 歲青年 — 1 頁看懂本培訓怎麼陪你進行 AI 賦能與職能重塑</h3>
-        <p><b>學了一堆 AI 工具,卻放不進履歷?</b> 以智慧物流為核心場景、學的是 AI 時代的智慧營運 — 一套可遷移到製造、零售、醫療任一場景的方法論。</p>
+        <p><b>學了一堆 AI 工具，卻放不進履歷？</b> 以智慧物流為核心場景、學的是 AI 時代的智慧營運 — 一套可遷移到製造、零售、醫療任一場景的方法論。</p>
       </div>
       <div class="bc-cta-stack">
         <a class="bc-cta" href="pain-solution/student_116.html" target="_blank" rel="noopener" style="background:var(--teal);">看完整痛點解方頁(116)</a>
@@ -1951,7 +1959,7 @@ footer.site-foot .copy b { color: var(--gold); }
       <div class="req-panel sr">
         <div class="req-head">
           <span class="req-tag">ELIGIBILITY · 報名資格</span>
-          <h2>先確認你是否符合資格,<br>若符合資格,歡迎繼續進一步探索下去…</h2>
+          <h2>先確認你是否符合資格，<br>若符合資格，歡迎繼續進一步探索下去…</h2>
         </div>
         <ul class="req-list">
           <li><span class="req-key">學歷</span><span class="req-val">大專校院副學士（含二專、五專）<b>以上</b></span></li>
@@ -1959,8 +1967,8 @@ footer.site-foot .copy b { color: var(--gold); }
           <li><span class="req-key">身分</span><span class="req-val"><b>待業者</b> 或 <b>應屆畢業生</b>(不得為全職在職勞工、自營作業者或公司負責人)</span></li>
         </ul>
         <div class="req-notes">
-          <p><b>註 1.</b> 不限科系背景。資訊科系對課程熟悉度高;然<b>非資訊背景的跨域學習者,在就業上反而更具優勢</b>。</p>
-          <p><b>註 2.</b> 本班主要目標就業職務,為流通服務業(物流 / 倉儲 / 批發 / 零售 / 電商 / 連鎖通路)與企業物流部門之<b>「智慧營運優化工程師」</b>。</p>
+          <p><b>註 1.</b> 不限科系背景。資訊科系對課程熟悉度高；然<b>非資訊背景的跨域學習者，在就業上反而更具優勢</b>。</p>
+          <p><b>註 2.</b> 本班主要目標就業職務，為流通服務業(物流 / 倉儲 / 批發 / 零售 / 電商 / 連鎖通路)與企業物流部門之<b>「智慧營運優化工程師」</b>。</p>
         </div>
       </div>
     </div>
@@ -1975,28 +1983,28 @@ footer.site-foot .copy b { color: var(--gold); }
           <h2>決定你適不適合走進這間教室。</h2>
         </div>
       </div>
-      <p class="section-lead sr sr-d1">這個課程不是為了讓你「再多一張結訓證書」,而是為了讓你在面試桌前,能不慌不忙地說:<b>「應用智慧科技進行優化,我會做。」</b></p>
+      <p class="section-lead sr sr-d1">這個課程不是為了讓你「再多一張結訓證書」，而是為了讓你在面試桌前，能不慌不忙地說：<b>「應用智慧科技進行優化，我會做。」</b></p>
 
       <div class="ask-grid">
         <div class="ask-card sr sr-d1">
           <div class="qno">Q1</div>
-          <h3>你是否曾經感覺,空有學歷卻說不出自己會什麼?</h3>
-          <p>履歷寫得再漂亮,自己心裡最清楚有沒有底。如果這句話戳到你了,請繼續看下去。</p>
+          <h3>你是否曾經感覺，空有學歷卻說不出自己會什麼？</h3>
+          <p>履歷寫得再漂亮，自己心裡最清楚有沒有底。如果這句話戳到你了，請繼續看下去。</p>
         </div>
         <div class="ask-card sr sr-d2">
           <div class="qno">Q2</div>
-          <h3>你願意承認自己是「小白」,但不願意一直當小白嗎?</h3>
-          <p>我們接受 AI 零基礎、物流與營運零經驗的你進來,但前提是:你願意動手、願意問問題、願意被磨。</p>
+          <h3>你願意承認自己是「小白」，但不願意一直當小白嗎？</h3>
+          <p>我們接受 AI 零基礎、物流與營運零經驗的你進來，但前提是：你願意動手、願意問問題、願意被磨。</p>
         </div>
         <div class="ask-card sr sr-d3">
           <div class="qno">Q3</div>
-          <h3>你能不能在 6 週 × 2 階段裡,為「你自己」負一次完整的責任?</h3>
-          <p>沒有缺課的藉口,沒有「下次再交」的彈性。這 240 小時是你給自己的承諾。</p>
+          <h3>你能不能在 6 週 × 2 階段裡，為「你自己」負一次完整的責任？</h3>
+          <p>沒有缺課的藉口，沒有「下次再交」的彈性。這 240 小時是你給自己的承諾。</p>
         </div>
         <div class="ask-card sr sr-d4">
           <div class="qno">Q4</div>
-          <h3>你想要的是一張證書,還是一次「我會了」的扎實感?</h3>
-          <p>政府的 5 萬獎勵金、廠商高於原職的起薪,都是結果。帶得走的,是你在 Demo Day 簡報時手不抖的那個自己。</p>
+          <h3>你想要的是一張證書，還是一次「我會了」的扎實感？</h3>
+          <p>政府的 5 萬獎勵金、廠商高於原職的起薪，都是結果。帶得走的，是你在 Demo Day 簡報時手不抖的那個自己。</p>
         </div>
       </div>
     </div>
@@ -2008,21 +2016,21 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num teal">02</div>
         <div>
           <div class="tag">WHO SHOULD APPLY · 誰適合</div>
-          <h2>說在前面:不是每個人都適合進這間教室。</h2>
+          <h2>說在前面：不是每個人都適合進這間教室。</h2>
         </div>
       </div>
-      <p class="section-lead sr sr-d1">我們希望你誠實地對照下面兩欄。能在「適合」這欄打 4 個勾以上的人,會是這個課程最歡迎、也走得最遠的學員。</p>
+      <p class="section-lead sr sr-d1">我們希望你誠實地對照下面兩欄。能在「適合」這欄打 4 個勾以上的人，會是這個課程最歡迎、也走得最遠的學員。</p>
 
       <div class="fit-cols">
         <div class="fit-col fit-yes sr sr-d2">
           <h3>✓ 我們在等的你</h3>
           <ul>
-            <li>剛畢業／待業中,覺得自己「該會點什麼了」</li>
-            <li>雖完全沒有基礎,但對 AI、資料、物流與營運優化很好奇且想學</li>
-            <li>願意每天 08:30–17:30 投入兩階段共 6 週,出席率 ≥ 90%</li>
-            <li>不害怕被問問題,不害怕回答「我還不會」</li>
-            <li>願意跟組員一起把事情做出來,而不是各做各的</li>
-            <li>把「政府補助」當作鼓勵,而不是動機本身</li>
+            <li>剛畢業／待業中，覺得自己「該會點什麼了」</li>
+            <li>雖完全沒有基礎，但對 AI、資料、物流與營運優化很好奇且想學</li>
+            <li>願意每天 08:30–17:30 投入兩階段共 6 週，出席率 ≥ 90%</li>
+            <li>不害怕被問問題，不害怕回答「我還不會」</li>
+            <li>願意跟組員一起把事情做出來，而不是各做各的</li>
+            <li>把「政府補助」當作鼓勵，而不是動機本身</li>
           </ul>
         </div>
         <div class="fit-col fit-no sr sr-d3">
@@ -2046,29 +2054,29 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num">03</div>
         <div>
           <div class="tag">REWARDS · 獎勵與薪資</div>
-          <h2 style="color: #fff;">把承諾兌現,我們幫你算清楚。</h2>
+          <h2 style="color: #fff;">把承諾兌現，我們幫你算清楚。</h2>
         </div>
       </div>
-      <p class="section-lead">獎勵金不是動機本身,但確實是「對承諾兌現的人」最直接的尊重。我們希望你看清這三段價值,再決定要不要進來。</p>
+      <p class="section-lead">獎勵金不是動機本身，但確實是「對承諾兌現的人」最直接的尊重。我們希望你看清這三段價值，再決定要不要進來。</p>
 
       <div class="reward-grid">
         <div class="rcard">
           <div class="big">$50,000</div>
           <div class="unit">兩階段完訓獎勵金 · 最高 NT$</div>
-          <h4>2 萬 + 3 萬,分階段兌現</h4>
-          <p>第一階段出席率 ≥ 90% 且後測 ≥ 80 分 → <b>2 萬</b>;第二階段出席率 ≥ 90% 且成果發表通過 → <b>3 萬</b>。</p>
+          <h4>2 萬 + 3 萬，分階段兌現</h4>
+          <p>第一階段出席率 ≥ 90% 且後測 ≥ 80 分 → <b>2 萬</b>；第二階段出席率 ≥ 90% 且成果發表通過 → <b>3 萬</b>。</p>
         </div>
         <div class="rcard">
           <div class="big">↑ 平均</div>
           <div class="unit">合作廠商媒合 · 優於原職薪資</div>
           <h4>合作廠商給的尊重</h4>
-          <p>媒合成功後,合作廠商將以<b>高於原職務錄用的平均薪資</b>進行媒合。</p>
+          <p>媒合成功後，合作廠商將以<b>高於原職務錄用的平均薪資</b>進行媒合。</p>
         </div>
         <div class="rcard">
           <div class="big">≥ 75%</div>
           <div class="unit">就業媒合率 · 目標</div>
-          <h4>不是個人努力,是系統承諾</h4>
-          <p>透過第二階段業師命題 + Demo Day + 企業就業媒合會,<b>就業媒合率目標 ≥ 75%</b>。</p>
+          <h4>不是個人努力，是系統承諾</h4>
+          <p>透過第二階段業師命題 + Demo Day + 企業就業媒合會，<b>就業媒合率目標 ≥ 75%</b>。</p>
         </div>
       </div>
     </div>
@@ -2080,10 +2088,10 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num teal">04</div>
         <div>
           <div class="tag">CURRICULUM · 課程架構</div>
-          <h2>VMDA × iPAS × 角色進化軸,結構化拆解。</h2>
+          <h2>VMDA × iPAS × 角色進化軸，結構化拆解。</h2>
         </div>
       </div>
-      <p class="section-lead sr sr-d1">240 小時不是隨便擺的時間。我們用 <b>VMDA 思維鏈</b>(Value 價值〔源於 Vision 願景〕× Management 管理〔對應 Mission 使命〕× Data 數據 × AI-empowered Action AI 賦能行動)＋<b>三支柱</b>(辨識／優化／代理),並以 <b>iPAS 營運智慧分析師</b>職能基準為培育主軸(輔以 iPAS AI 應用規劃師、淨零碳規劃管理師),切出「次產業 AI 應用 3 週 ＋ 企業專題實作 3 週」的角色進化軸:資料驅動師(D)→ 管理工程師(M)→ AI 價值師(V＋A)→ <b>智慧營運優化工程師</b>。</p>
+      <p class="section-lead sr sr-d1">240 小時不是隨便擺的時間。我們用 <b>VMDA 思維鏈</b>(Value 價值〔源於 Vision 願景〕× Management 管理〔對應 Mission 使命〕× Data 數據 × AI-empowered Action AI 賦能行動)＋<b>三支柱</b>(辨識／優化／代理)，並以 <b>iPAS 營運智慧分析師</b>職能基準為培育主軸(輔以 iPAS AI 應用規劃師、淨零碳規劃管理師)，切出「次產業 AI 應用 3 週 ＋ 企業專題實作 3 週」的角色進化軸：資料驅動師(D)→ 管理工程師(M)→ AI 價值師(V＋A)→ <b>智慧營運優化工程師</b>。</p>
 
       <div class="vmda sr sr-d2">
         <div class="vmda-cell"><div class="letter">V</div><div class="name">Value 價值</div><div class="sub">源於 Vision 願景 · 看見價值</div></div>
@@ -2135,38 +2143,38 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num teal">05</div>
         <div>
           <div class="tag">FAQ · 常見問題</div>
-          <h2>來不及問的,先在這裡看完。</h2>
+          <h2>來不及問的，先在這裡看完。</h2>
         </div>
       </div>
 
       <div class="faq-list sr sr-d2">
         <details>
-          <summary>我不是資訊／物流／管理科系背景,可以報名嗎?</summary>
-          <p>可以。本班<b>不限科系、不限工作經驗</b>。我們挑的是「想學的心 + 願意行動」。非資訊背景反而是優勢 — 你能站在現場、把痛點翻譯成資料問題,正是「智慧營運優化工程師」最值錢的地方。</p>
+          <summary>我不是資訊／物流／管理科系背景，可以報名嗎？</summary>
+          <p>可以。本班<b>不限科系、不限工作經驗</b>。我們挑的是「想學的心 + 願意行動」。非資訊背景反而是優勢 — 你能站在現場、把痛點翻譯成資料問題，正是「智慧營運優化工程師」最值錢的地方。</p>
         </details>
         <details>
-          <summary>需要會 Python 或 AI 嗎?</summary>
-          <p>不需要。課程從零開始,先用 GenAI 構想、再用 Orange3 視覺化、最後才進 VS Code + Claude Code 寫 Python。<b>AI 是方法,不是門檻</b>。</p>
+          <summary>需要會 Python 或 AI 嗎？</summary>
+          <p>不需要。課程從零開始，先用 GenAI 構想、再用 Orange3 視覺化、最後才進 VS Code + Claude Code 寫 Python。<b>AI 是方法，不是門檻</b>。</p>
         </details>
         <details>
-          <summary>5 萬獎勵金怎麼領?有條件嗎?</summary>
-          <p>有,分兩階段核發:<b>第一階段</b>出席率 ≥ 90% 且後測 ≥ 80 分 → 2 萬;<b>第二階段</b>出席率 ≥ 90% 且完成成果發表並通過 → 3 萬,合計最高 5 萬。中途退訓(非不可歸責因素)須繳回已領獎勵金;應屆畢業生須取得畢業證書後方可領取。</p>
+          <summary>5 萬獎勵金怎麼領？有條件嗎？</summary>
+          <p>有，分兩階段核發：<b>第一階段</b>出席率 ≥ 90% 且後測 ≥ 80 分 → 2 萬；<b>第二階段</b>出席率 ≥ 90% 且完成成果發表並通過 → 3 萬，合計最高 5 萬。中途退訓(非不可歸責因素)須繳回已領獎勵金；應屆畢業生須取得畢業證書後方可領取。</p>
         </details>
         <details>
-          <summary>媒合成功,高於原職平均月薪是保證的嗎?</summary>
-          <p>不是保證,是<b>合作廠商給的薪資建議</b>。媒合需經面試與雙方意願,並非每位學員都能媒合成功 — 目標媒合率 ≥ 75%。</p>
+          <summary>媒合成功，高於原職平均月薪是保證的嗎？</summary>
+          <p>不是保證，是<b>合作廠商給的薪資建議</b>。媒合需經面試與雙方意願，並非每位學員都能媒合成功 — 目標媒合率 ≥ 75%。</p>
         </details>
         <details>
-          <summary>上課地點在哪?中部班和北部班有什麼不同?</summary>
-          <p><b>中部班</b>:國立臺中科技大學(臺中市北區三民路三段 129 號),116/6/28–8/13。<b>北部班</b>:龍華科技大學(桃園市龜山區萬壽路一段 300 號),116/7/19–9/3。兩班課程內容相同、排課日期不同,可依居住地區選擇。交通與住宿自理。</p>
+          <summary>上課地點在哪？中部班和北部班有什麼不同？</summary>
+          <p><b>中部班</b>：國立臺中科技大學(臺中市北區三民路三段 129 號),116/6/28–8/13。<b>北部班</b>：龍華科技大學(桃園市龜山區萬壽路一段 300 號),116/7/19–9/3。兩班課程內容相同、排課日期不同，可依居住地區選擇。交通與住宿自理。</p>
         </details>
         <details>
-          <summary>報名後就可以先上課嗎?</summary>
-          <p>可以先「暖身」。完成線上報名即開通兩門<b>課前線上課程</b>:「解鎖 AI 時代的 0 到 1」與「流通營運的核心:AI 賦能倉儲與運輸管理」。開通帳號不代表錄取,錄取依甄選結果另行通知;課前課程為自主學習,不計入 240 小時。</p>
+          <summary>報名後就可以先上課嗎？</summary>
+          <p>可以先「暖身」。完成線上報名即開通兩門<b>課前線上課程</b>：「解鎖 AI 時代的 0 到 1」與「流通營運的核心：AI 賦能倉儲與運輸管理」。開通帳號不代表錄取，錄取依甄選結果另行通知；課前課程為自主學習，不計入 240 小時。</p>
         </details>
         <details>
-          <summary>說明會一定要參加才能報名嗎?</summary>
-          <p>不一定,但<b>強烈建議參加</b>。說明會會揭露 4W、課程方法論、媒合機制細節,並能現場 Q&amp;A — 報名前先參加,你會更清楚自己適不適合。</p>
+          <summary>說明會一定要參加才能報名嗎？</summary>
+          <p>不一定，但<b>強烈建議參加</b>。說明會會揭露 4W、課程方法論、媒合機制細節，並能現場 Q&amp;A — 報名前先參加，你會更清楚自己適不適合。</p>
         </details>
       </div>
     </div>
@@ -2181,13 +2189,13 @@ footer.site-foot .copy b { color: var(--gold); }
           <h2>115 年度說明會回放 + 簡報檔 + 全程開放的諮詢社群。</h2>
         </div>
       </div>
-      <p class="section-lead sr sr-d1"><b>116 年度招生說明會場次將另行公告</b>;以下先提供 115 年度說明會的<b>完整錄影回放</b>與<b>簡報檔</b>供參考。沒趕上、想私下追問、想揪同學討論 — 都歡迎隨時加入「課程諮詢社群」線上留言互動。</p>
+      <p class="section-lead sr sr-d1"><b>116 年度招生說明會場次將另行公告</b>；以下先提供 115 年度說明會的<b>完整錄影回放</b>與<b>簡報檔</b>供參考。沒趕上、想私下追問、想揪同學討論 — 都歡迎隨時加入「課程諮詢社群」線上留言互動。</p>
 
       <div class="sched-grid sr sr-d2">
         <div class="sched-card" style="border-left-color:var(--teal);">
           <div class="sch-when" style="color:var(--teal);">REPLAY · 115 年度 · 2026 / 06 / 12 (五) 線上說明會回放</div>
           <h4>線上說明會 · 完整錄影回放</h4>
-          <p>說明會已圓滿結束,以下為當日完整錄影。<br>內容含 4W 揭曉、課程方法論、媒合機制、Q&amp;A 時段。<b>歡迎點閱回看</b>。</p>
+          <p>說明會已圓滿結束，以下為當日完整錄影。<br>內容含 4W 揭曉、課程方法論、媒合機制、Q&amp;A 時段。<b>歡迎點閱回看</b>。</p>
           <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:12px;background:#000;">
             <iframe src="https://www.youtube.com/embed/IN4Rqs1UUFU?enablejsapi=1" title="招生說明會回放" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
           </div>
@@ -2196,7 +2204,7 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="sched-card community teal">
           <div class="sch-when" style="color:var(--teal);">OPEN ANYTIME · 全程開放</div>
           <h4>課程諮詢社群</h4>
-          <p>無法即時參加說明會、或會後想持續追問的同學,歡迎隨時加入社群,留言發問、看其他人怎麼問,獲得最新訊息。</p>
+          <p>無法即時參加說明會、或會後想持續追問的同學，歡迎隨時加入社群，留言發問、看其他人怎麼問，獲得最新訊息。</p>
           <a href="https://reurl.cc/xW4XX5" target="_blank" rel="noopener" class="join-btn teal-btn">點此加入諮詢社群 →</a>
         </div>
       </div>
@@ -2222,16 +2230,16 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="num teal">07</div>
         <div>
           <div class="tag">REGISTRATION · 116 年度報名</div>
-          <h2>116 年度報名即將開放 — 中部班 / 北部班同步招生!</h2>
+          <h2>116 年度報名即將開放 — 中部班 / 北部班同步招生！</h2>
         </div>
       </div>
 
       <div class="reg-closed sr sr-d1" style="margin-top:24px;padding:48px 32px;text-align:center;background:rgba(0,169,157,.08);border:1px solid rgba(0,169,157,.3);border-left:4px solid var(--teal);border-radius:2px;">
         <div style="font-size:34px;margin-bottom:14px;" aria-hidden="true">🎓</div>
         <h3 style="color:var(--teal);font-size:24px;margin:0 0 14px;letter-spacing:.5px;">116 年度智慧營運班 · 報名即將開放</h3>
-        <p style="font-size:16px;color:var(--ink);margin:0;line-height:1.85;">報名受理日期確定後將於此公告,兩班合計招生 <b>50 人</b>,額滿為止。<br>
-          報名流程:① 至<b>工研院產業學習網</b>線上報名並選擇班別(中部班／北部班) → ② 上傳培訓學員申請表與身分證、學歷證明、成績單 → ③ 參加甄選 → ④ 錄取通知。</p>
-        <p style="font-size:13.5px;color:var(--muted);margin:18px 0 0;line-height:1.7;">完成線上報名即開通兩門課前線上課程。想第一時間掌握報名開放消息 — 歡迎加入諮詢社群。<br>課程行政:吳小姐 · 03-5918710 · <a href="mailto:elinor@itri.org.tw">elinor@itri.org.tw</a></p>
+        <p style="font-size:16px;color:var(--ink);margin:0;line-height:1.85;">報名受理日期確定後將於此公告，兩班合計招生 <b>50 人</b>，額滿為止。<br>
+          報名流程：① 至<b>工研院產業學習網</b>線上報名並選擇班別(中部班／北部班) → ② 上傳培訓學員申請表與身分證、學歷證明、成績單 → ③ 參加甄選 → ④ 錄取通知。</p>
+        <p style="font-size:13.5px;color:var(--muted);margin:18px 0 0;line-height:1.7;">完成線上報名即開通兩門課前線上課程。想第一時間掌握報名開放消息 — 歡迎加入諮詢社群。<br>課程行政：吳小姐 · 03-5918710 · <a href="mailto:elinor@itri.org.tw">elinor@itri.org.tw</a></p>
         <a href="https://reurl.cc/xW4XX5" target="_blank" rel="noopener" class="join-btn teal-btn" style="margin-top:18px;">點此加入諮詢社群 →</a>
       </div>
 
@@ -2246,8 +2254,8 @@ footer.site-foot .copy b { color: var(--gold); }
   <header class="vision-hero">
     <div class="wrap">
       <span class="tag">VISION · 論述與思想分享</span>
-      <h1>以 <em>智慧物流</em> 為核心,<br>共同照見 <em>次世代智慧營運</em> 的願景。</h1>
-      <p class="lead">這裡收錄專案夥伴的<b>論述文章</b> — 從 <b>Physical Internet</b> 的認知階梯,到 <b>育・合・用・好</b> 的人才培育統合觀點,記錄我們從智慧物流走向智慧營運的思考與實踐路徑。</p>
+      <h1>以 <em>智慧物流</em> 為核心，<br>共同照見 <em>次世代智慧營運</em> 的願景。</h1>
+      <p class="lead">這裡收錄專案夥伴的<b>論述文章</b> — 從 <b>Physical Internet</b> 的認知階梯，到 <b>育・合・用・好</b> 的人才培育統合觀點，記錄我們從智慧物流走向智慧營運的思考與實踐路徑。</p>
     </div>
   </header>
 
@@ -2255,7 +2263,7 @@ footer.site-foot .copy b { color: var(--gold); }
     <div class="wrap">
       <div class="eyebrow gold sr">PAPERS · 文章列表</div>
       <h2 class="section-title sr sr-d1">物流雙軸轉型 · <em>系列論述</em></h2>
-      <p class="section-lead sr sr-d2">點擊卡片以新分頁開啟全文閱讀。每篇文章為獨立排版的長文,適合靜下心細讀。</p>
+      <p class="section-lead sr sr-d2">點擊卡片以新分頁開啟全文閱讀。每篇文章為獨立排版的長文，適合靜下心細讀。</p>
 
       <div class="paper-grid sr sr-d3">
 
@@ -2315,17 +2323,17 @@ footer.site-foot .copy b { color: var(--gold); }
       <div>
         <h5>青年 AI 實戰養成班 · 智慧營運班</h5>
         <p>強化服務業人才韌性 · 115-116 年度<br>
-          主辦單位:經濟部商業發展署<br>
-          執行單位:商業服務業AI人才辦公室<br>
-          培訓單位:工業技術研究院</p>
+          主辦單位：經濟部商業發展署<br>
+          執行單位：商業服務業AI人才辦公室<br>
+          培訓單位：工業技術研究院</p>
       </div>
       <div>
         <h5>聯絡資訊</h5>
         <ul>
-          <li>課程行政:吳小姐 · 03-5918710 · <a href="mailto:elinor@itri.org.tw">elinor@itri.org.tw</a></li>
-          <li>專案信箱:<a href="mailto:chen.chihteng@nutc.edu.tw">chen.chihteng@nutc.edu.tw</a></li>
-          <li>專案網站:<a href="https://reurl.cc/9WLeva" target="_blank" rel="noopener">https://reurl.cc/9WLeva</a></li>
-          <li>115 年度招生說明會簡報:<a href="https://reurl.cc/K2aaMe" target="_blank" rel="noopener">https://reurl.cc/K2aaMe</a></li>
+          <li>課程行政：吳小姐 · 03-5918710 · <a href="mailto:elinor@itri.org.tw">elinor@itri.org.tw</a></li>
+          <li>專案信箱：<a href="mailto:chen.chihteng@nutc.edu.tw">chen.chihteng@nutc.edu.tw</a></li>
+          <li>專案網站：<a href="https://reurl.cc/9WLeva" target="_blank" rel="noopener">https://reurl.cc/9WLeva</a></li>
+          <li>115 年度招生說明會簡報：<a href="https://reurl.cc/K2aaMe" target="_blank" rel="noopener">https://reurl.cc/K2aaMe</a></li>
           <li><a href="https://reurl.cc/xW4XX5" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">► 說明會詢問・加入課程諮詢社群</a></li>
         </ul>
       </div>
@@ -2355,17 +2363,17 @@ footer.site-foot .copy b { color: var(--gold); }
     <div class="modal-head">
       <button class="modal-close" id="closeSyllabusBtn" aria-label="關閉課綱對話框">✕</button>
       <h3 id="syllabusTitle">📋 116 年度 · 30 日完整課綱</h3>
-      <p>智慧營運-青年AI實戰養成班:AI 賦能營運優化(流通服務業) · 240 小時 · 日期標示「中 / 北」班</p>
+      <p>智慧營運-青年AI實戰養成班：AI 賦能營運優化(流通服務業) · 240 小時 · 日期標示「中 / 北」班</p>
     </div>
     <div class="modal-body">
 
       <div style="border-bottom: 2px dashed var(--line); padding-bottom: 12px; margin-bottom: 24px;">
         <span style="background: var(--navy); color: #fff; padding: 4px 12px; font-weight: 900; font-size: 13px; letter-spacing: 1px;">FIRST PHASE</span>
-        <h4 style="display: inline-block; margin-left: 10px; font-size: 18px; color: var(--navy); font-weight: 900;">第一階段:次產業 AI 應用課程(120 小時)｜VMDA × iPAS 營運智慧分析師</h4>
+        <h4 style="display: inline-block; margin-left: 10px; font-size: 18px; color: var(--navy); font-weight: 900;">第一階段：次產業 AI 應用課程(120 小時)｜VMDA × iPAS 營運智慧分析師</h4>
       </div>
 
       <div class="modal-week">
-        <div class="mw-header"><span class="mw-num">WEEK 1</span><span class="mw-title">問得對 · 理得淨 ── 養成角色:【資料驅動師(D)】</span></div>
+        <div class="mw-header"><span class="mw-num">WEEK 1</span><span class="mw-title">問得對 · 理得淨 ── 養成角色：【資料驅動師(D)】</span></div>
         <div class="mw-days">
           <div class="mw-day">
             <span class="day-label">Day 1</span>
@@ -2391,7 +2399,7 @@ footer.site-foot .copy b { color: var(--gold); }
       </div>
 
       <div class="modal-week">
-        <div class="mw-header"><span class="mw-num">WEEK 2</span><span class="mw-title">看得懂 · 物流是營運的核心 ── 養成角色:【管理工程師(M)】</span></div>
+        <div class="mw-header"><span class="mw-num">WEEK 2</span><span class="mw-title">看得懂 · 物流是營運的核心 ── 養成角色：【管理工程師(M)】</span></div>
         <div class="mw-days">
           <div class="mw-day">
             <span class="day-label">Day 6</span>
@@ -2417,7 +2425,7 @@ footer.site-foot .copy b { color: var(--gold); }
       </div>
 
       <div class="modal-week">
-        <div class="mw-header"><span class="mw-num gold" style="color:var(--navy) !important;">WEEK 3</span><span class="mw-title">用得上 · AI 賦能營運優化 ── 養成角色:【AI 價值師(V＋A)】</span></div>
+        <div class="mw-header"><span class="mw-num gold" style="color:var(--navy) !important;">WEEK 3</span><span class="mw-title">用得上 · AI 賦能營運優化 ── 養成角色：【AI 價值師(V＋A)】</span></div>
         <div class="mw-days">
           <div class="mw-day">
             <span class="day-label">Day 11</span>
@@ -2442,11 +2450,11 @@ footer.site-foot .copy b { color: var(--gold); }
         </div>
       </div>
 
-      <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:-4px 0 0;">註:T1.1–T4 為 iPAS 營運智慧分析師職能基準(BLM2421-008v3)之工作職責與任務代碼;BOSS 為每週第 5 天的整合關卡任務。</p>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:-4px 0 0;">註：T1.1–T4 為 iPAS 營運智慧分析師職能基準(BLM2421-008v3)之工作職責與任務代碼；BOSS 為每週第 5 天的整合關卡任務。</p>
 
       <div style="border-bottom: 2px dashed var(--line); padding-bottom: 12px; margin-top: 36px; margin-bottom: 24px;">
         <span style="background: var(--teal-deep); color: #fff; padding: 4px 12px; font-weight: 900; font-size: 13px; letter-spacing: 1px;">SECOND PHASE</span>
-        <h4 style="display: inline-block; margin-left: 10px; font-size: 18px; color: var(--navy); font-weight: 900;">第二階段:企業專題實作(120 小時)｜進化至智慧營運優化工程師</h4>
+        <h4 style="display: inline-block; margin-left: 10px; font-size: 18px; color: var(--navy); font-weight: 900;">第二階段：企業專題實作(120 小時)｜進化至智慧營運優化工程師</h4>
       </div>
 
       <div class="modal-week">
@@ -2480,7 +2488,7 @@ footer.site-foot .copy b { color: var(--gold); }
         <div class="mw-days">
           <div class="mw-day">
             <span class="day-label">Day 21-24</span>
-            <div class="day-content"><b>【專題製作衝刺(Sprint)】</b> 資料分析 × AI 模型 × 優化方案設計,連續四日實作。<br><small>中 7/26–29 · 北 8/16–19</small></div>
+            <div class="day-content"><b>【專題製作衝刺(Sprint)】</b> 資料分析 × AI 模型 × 優化方案設計，連續四日實作。<br><small>中 7/26–29 · 北 8/16–19</small></div>
           </div>
           <div class="mw-day" style="background: rgba(28, 114, 147, 0.08); padding: 12px; border-left: 4px solid var(--teal-deep); margin-top: 8px;">
             <span class="day-label" style="color: var(--teal-deep); font-weight: 900;">Day 25 里程碑</span>
@@ -2502,7 +2510,7 @@ footer.site-foot .copy b { color: var(--gold); }
           </div>
           <div class="mw-day" style="background: rgba(11, 37, 69, 0.12); padding: 14px; border-left: 5px solid var(--navy); margin-top: 8px;">
             <span class="day-label" style="color: var(--navy); font-weight: 900;">Day 28 Demo Day</span>
-            <div class="day-content"><b>【Milestone M3 · Demo Day 成果發表(對外)】</b> 邀請企業代表蒞臨觀摩並參與評審,由學研界講師與業師聯合評核。<br><small>中 8/11 · 北 9/1</small></div>
+            <div class="day-content"><b>【Milestone M3 · Demo Day 成果發表(對外)】</b> 邀請企業代表蒞臨觀摩並參與評審，由學研界講師與業師聯合評核。<br><small>中 8/11 · 北 9/1</small></div>
           </div>
           <div class="mw-day">
             <span class="day-label">Day 29</span>
@@ -2652,6 +2660,11 @@ var CounterAnimator = (function () {
     if (this.done) return;
     this.done = true;
     var self = this;
+    if (typeof PREFERS_REDUCE !== 'undefined' && PREFERS_REDUCE) {   // 減少動態：直接顯示最終數字
+      var fin = self.target >= 1000 ? self.target.toLocaleString() : self.target;
+      self.el.textContent = self.prefix + fin + self.suffix;
+      return;
+    }
     var start = performance.now();
     function tick(now) {
       var elapsed = now - start;
@@ -2917,23 +2930,33 @@ window.addEventListener('scroll', function () {
 </script>
 
 <script>
-/* #home 開場動畫覆蓋層 —— iframe 載入原始範本 opening.html；sessionStorage 只播一次、保留略過鈕 */
+/* #home 開場動畫覆蓋層 —— 進站直接顯示首頁；按首屏「播放開場影片」才開啟（iframe 載入 opening.html，自動開始播放） */
 (function(){
-  try{ if(sessionStorage.getItem('introSeen')) return; }catch(e){}   // 只播一次
   var ov=document.getElementById('introOverlay'),
       fr=document.getElementById('introFrame'),
       sk=document.getElementById('introSkip');
   if(!ov||!fr||!sk) return;
-  fr.src='assets/intro/opening.html?v=116';                 // 載入原始範本（相對路徑，子路徑相容）
-  ov.classList.add('show');
-  document.documentElement.style.overflow='hidden';   // 鎖背景捲動
+  var opener=null;
+  function open(e){
+    if(e) e.preventDefault();
+    opener=document.activeElement;
+    fr.src='assets/intro/opening.html?v=117&autostart=1';   // 相對路徑，子路徑相容
+    ov.classList.add('show');
+    ov.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';   // 鎖背景捲動
+    sk.focus();
+  }
   function close(){
+    if(!ov.classList.contains('show')) return;
     ov.classList.remove('show');
+    ov.setAttribute('aria-hidden','true');
     fr.src='about:blank';                              // 停止動畫＋配樂
     document.documentElement.style.overflow='';
-    try{ sessionStorage.setItem('introSeen','1'); }catch(e){}
+    if(opener&&opener.focus) opener.focus();
   }
+  document.querySelectorAll('.js-play-intro').forEach(function(b){ b.addEventListener('click', open); });
   sk.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
   window.addEventListener('message', function(e){ if(e.data==='introDone') close(); }); // 選用：opening.html 播完可自動關閉
 })();
 </script>

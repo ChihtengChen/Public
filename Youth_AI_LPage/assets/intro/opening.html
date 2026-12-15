@@ -84,7 +84,6 @@
 <div id="intro">
   <div class="t" id="introT">青年 AI 實戰養成班 · 智慧營運班</div>
   <div class="r" id="introR">育・合・用・好</div>
-  <button id="pickIntro" style="background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.2);padding:12px 28px;border-radius:99px;font-size:2vmin;font-weight:600;cursor:pointer;font-family:inherit">🎵 載入配樂（選 mp3，可省略）</button>
   <div id="bgmName" class="s" style="min-height:1.6vmin"></div>
   <button id="startBtn">▶ 開始播放</button>
   <div class="s">建議全螢幕播放　·　請確認喇叭已開啟</div>
@@ -184,7 +183,6 @@ var SCORE=null;
     if(nameEl)nameEl.textContent='♪ 已載入：'+f.name;
     if(SCORE){bgmEl.currentTime=0;bgmEl.play().catch(function(){});bgmEl.volume=SCORE.muted?0:0.85;}}
   fileInput.addEventListener('change',function(e){loadFile(e.target.files[0]);});
-  document.getElementById('pickIntro').onclick=function(){fileInput.click();};
   document.getElementById('pickBar').onclick=function(){fileInput.click();};
   document.addEventListener('dragover',function(e){e.preventDefault();});
   document.addEventListener('drop',function(e){e.preventDefault();
@@ -262,6 +260,11 @@ document.getElementById('startBtn').onclick=function(){
   document.getElementById('intro').classList.add('fadeout');
   tickProg();start();
 };
+/* 從首頁「播放開場影片」開啟時帶 ?autostart=1：省掉起始畫面，直接開始播放 */
+if(/[?&]autostart=1/.test(location.search)){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('startBtn').onclick();
+}
 </script>
 </body>
 </html>
