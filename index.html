@@ -10,7 +10,7 @@
   :root{
     --bg:#fbf8f3; --ink:#1f2328; --ink-soft:#3a4148; --ink-quiet:#6a7079;
     --rule:#d9d2c4; --rule-strong:#8d8273;
-    --accent:#a5371b; --accent-2:#1f4e6b; --accent-3:#3a9b80; --accent-4:#7a4b8c;
+    --accent:#a5371b; --accent-2:#1f4e6b; --accent-3:#3a9b80; --accent-4:#7a4b8c; --accent-5:#8a6100;
     --sand:#f1ead9; --sand-strong:#e6dcc4;
     --serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU","新細明體",Georgia,"Times New Roman",serif;
     --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","微軟正黑體",-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;
@@ -19,7 +19,7 @@
     :root{
       --bg:#15171a; --ink:#e9eaec; --ink-soft:#c4c7cc; --ink-quiet:#8a8f97;
       --rule:#2d3136; --rule-strong:#555a61;
-      --accent:#e08868; --accent-2:#7fb4cf; --accent-3:#65c2a3; --accent-4:#b58cc7;
+      --accent:#e08868; --accent-2:#7fb4cf; --accent-3:#65c2a3; --accent-4:#b58cc7; --accent-5:#d9b25a;
       --sand:#1e2227; --sand-strong:#272c33;
     }
     .card{ background:#1e2227 !important; }
@@ -58,12 +58,15 @@
   .card.c-prog:hover{ border-color:var(--accent-2); }
   .card.c-case:hover{ border-color:var(--accent-3); }
   .card.c-pod:hover{ border-color:var(--accent-4); }
+  .card.c-cert:hover{ border-color:var(--accent-5); }
+  .card.is-soon, .card.is-soon:hover{ border:1px dashed var(--rule-strong); box-shadow:none; transform:none; }
 
   .card .kicker{ font-family:var(--sans); font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin-bottom:10px; }
   .card.c-paper .kicker{ color:var(--accent); }
   .card.c-prog  .kicker{ color:var(--accent-2); }
   .card.c-case  .kicker{ color:var(--accent-3); }
   .card.c-pod   .kicker{ color:var(--accent-4); }
+  .card.c-cert  .kicker{ color:var(--accent-5); text-transform:none; }
 
   .card h2{ font-family:var(--sans); font-weight:800; font-size:20px; line-height:1.34; color:var(--ink); margin:0 0 10px; }
   .card .desc{ font-family:var(--serif); font-size:14.5px; line-height:1.78; color:var(--ink-soft); margin:0 0 16px; flex-grow:1; }
@@ -73,7 +76,10 @@
   .card.c-prog  .more{ color:var(--accent-2); }
   .card.c-case  .more{ color:var(--accent-3); }
   .card.c-pod   .more{ color:var(--accent-4); }
+  .card.c-cert  .more{ color:var(--accent-5); }
   .card .more::after{ content:" →"; }
+  .card.is-soon .more{ color:var(--ink-quiet); }
+  .card.is-soon .more::after{ content:none; }
 
   .foot{ margin-top:56px; padding-top:22px; border-top:1px dashed var(--rule); text-align:center; font-family:var(--sans); font-size:12.5px; color:var(--ink-quiet); line-height:1.7; }
   .foot a{ color:var(--ink-soft); text-decoration:none; border-bottom:1px solid var(--rule); }
@@ -161,6 +167,29 @@
         <p class="desc">楊若妍 × 陳志騰的 <b>10 週 20 講</b>公開講座：以<b>反思／創新／永續／科技</b>四面向，從大哉問一路談到智慧物流。內含<b>連播播放器</b>與 20 集逐集清單，方便分享。</p>
         <span class="more">進入 Podcast 頁</span>
       </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-name">iPAS 取證成功贏</span>
+      <span class="sec-en">Certification</span>
+    </div>
+    <div class="cards">
+      <a class="card c-cert" href="https://ipas-nzc1.ctone.com.tw/" target="_blank" rel="noopener">
+        <div class="kicker">iPAS 淨零初級</div>
+        <h2>iPAS 淨零碳考證成功營</h2>
+        <p class="desc">淨零碳規劃管理師（初級）考前輔導：<b>固本</b>複習必備考點，<b>補強</b>依課前模擬測驗錯誤率選題講解。第二期以 <b>116 年第一次能力鑑定</b>為目標（考試日期尚未公告），採線上自主學習＋線上直播。</p>
+        <span class="more">進入課程網站</span>
+      </a>
+      <!-- 預留：課程網站上線後，把 div 改成 a（加 href、target、rel），拿掉 is-soon，並更新說明與 more 文字 -->
+      <div class="card c-cert is-soon">
+        <div class="kicker">iPAS AI 初級</div>
+        <h2>iPAS AI 應用規劃師（初級）</h2>
+        <p class="desc">考前輔導課程規劃中，課程資訊確定後會在這裡公布。</p>
+        <span class="more">即將推出</span>
+      </div>
     </div>
   </section>
 
