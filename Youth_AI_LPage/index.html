@@ -1305,7 +1305,7 @@ button:active, .btn:active, .bc-cta:active, .cta-btn:active, .mmitem:active, .mo
 
 
 
-<!-- ===== #home 開場動畫覆蓋層（iframe 載入 assets/intro/opening.html；只在按下首屏「播放開場影片」時開啟） ===== -->
+<!-- ===== #home 開場動畫覆蓋層（iframe 載入 assets/intro/opening.html；第一次進站自動播一次，之後按首屏「播放開場影片」重看） ===== -->
 <div id="introOverlay" role="dialog" aria-modal="true" aria-label="開場影片" aria-hidden="true">
   <iframe id="introFrame" title="開場動畫" src="about:blank"></iframe>
   <button id="introSkip" type="button">關閉影片 ✕</button>
@@ -2941,7 +2941,7 @@ window.addEventListener('scroll', function () {
 </script>
 
 <script>
-/* #home 開場動畫覆蓋層 —— 進站直接顯示首頁；按首屏「播放開場影片」才開啟（iframe 載入 opening.html，自動開始播放） */
+/* #home 開場動畫覆蓋層 —— 第一次進站自動播一次（localStorage 記錄；減少動態效果者不自動播）；之後按首屏「播放開場影片」重看 */
 (function(){
   var ov=document.getElementById('introOverlay'),
       fr=document.getElementById('introFrame'),
@@ -2966,6 +2966,15 @@ window.addEventListener('scroll', function () {
     if(opener&&opener.focus) opener.focus();
   }
   document.querySelectorAll('.js-play-intro').forEach(function(b){ b.addEventListener('click', open); });
+  /* 第一次進站自動播；無法寫入紀錄時不自動播，避免每次進站都蓋住首頁 */
+  function firstVisit(){
+    try{
+      if(localStorage.getItem('introSeen')) return false;
+      localStorage.setItem('introSeen','1');
+      return true;
+    }catch(e){ return false; }
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && firstVisit()) open();
   /* 手機寬度：「個人首頁」放到首屏上方留白（頂端單位列＋導覽列之下 28px），不壓到首屏按鈕與 LINE 鈕 */
   var bp=document.querySelector('.back-personal'), units=document.querySelector('.units'), nav=document.querySelector('.tabnav'), mq=window.matchMedia('(max-width: 560px)');
   function placeBP(){
