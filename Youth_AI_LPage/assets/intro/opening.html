@@ -78,7 +78,7 @@
 <body>
 <div id="field"></div>
 <div id="stage"></div>
-<audio id="bgm" loop src="../audio/energysound-stomp-drum-percussion-513744.mp3"></audio>
+<audio id="bgm" loop preload="auto" src="../audio/energysound-stomp-drum-percussion-513744.mp3"></audio>
 <input type="file" id="bgmFile" accept="audio/*" style="display:none">
 <div class="hint">自動：空白鍵暫停／繼續　·　手動：空白鍵或→下一段、←上一段　·　F：全螢幕</div>
 
@@ -165,12 +165,13 @@ var bgmEl=document.getElementById('bgm');
 function makeScore(){
   if(!bgmEl) return null;
   bgmEl.loop=true;bgmEl.volume=0;
-  var muted=false,started=false,blocked=false,VOL=0.85,ft=null;
+  var muted=false,started=false,blocked=false,loading=false,VOL=0.85,ft=null;
   /* 瀏覽器會擋下未經點擊的聲音：被擋時按鈕改為提示，等使用者點一下再播 */
   function label(){var b=document.getElementById('mute');
-    b.textContent=blocked?'🔇 點一下開啟配樂':(muted?'🔇 靜音':'🔊 配樂');b.classList.toggle('need-tap',blocked);}
+    b.textContent=blocked?'🔇 點一下開啟配樂':(muted?'🔇 靜音':(loading?'⏳ 配樂載入中':'🔊 配樂'));b.classList.toggle('need-tap',blocked);}
   function tryPlay(){bgmEl.play().catch(function(e){if(e.name==='NotAllowedError'){blocked=true;label();}});}
-  bgmEl.addEventListener('playing',function(){if(blocked){blocked=false;label();}});
+  bgmEl.addEventListener('play',function(){blocked=false;loading=true;label();});
+  ['playing','pause','error'].forEach(function(n){bgmEl.addEventListener(n,function(){loading=false;label();});});
   function fade(to,ms){ if(ft)clearInterval(ft);
     var steps=24,from=bgmEl.volume,dt=Math.max(10,ms/steps),i=0;
     ft=setInterval(function(){i++;bgmEl.volume=Math.max(0,Math.min(1,from+(to-from)*i/steps));
