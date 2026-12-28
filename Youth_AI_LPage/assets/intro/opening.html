@@ -72,6 +72,7 @@
   #intro .s{font-size:1.8vmin;color:var(--dim);opacity:.7}
   .fadeout{animation:fade .6s forwards}@keyframes fade{to{opacity:0;visibility:hidden}}
   @media (prefers-reduced-motion:reduce){.line.show{animation-duration:.01s}.dot{display:none}}
+  #bar #mute.need-tap{background:#D2691E;border-color:#D2691E;color:#fff}
 </style>
 </head>
 <body>
@@ -164,16 +165,22 @@ var bgmEl=document.getElementById('bgm');
 function makeScore(){
   if(!bgmEl) return null;
   bgmEl.loop=true;bgmEl.volume=0;
-  var muted=false,started=false,VOL=0.85,ft=null;
+  var muted=false,started=false,blocked=false,VOL=0.85,ft=null;
+  /* 瀏覽器會擋下未經點擊的聲音：被擋時按鈕改為提示，等使用者點一下再播 */
+  function label(){var b=document.getElementById('mute');
+    b.textContent=blocked?'🔇 點一下開啟配樂':(muted?'🔇 靜音':'🔊 配樂');b.classList.toggle('need-tap',blocked);}
+  function tryPlay(){bgmEl.play().catch(function(e){if(e.name==='NotAllowedError'){blocked=true;label();}});}
+  bgmEl.addEventListener('playing',function(){if(blocked){blocked=false;label();}});
   function fade(to,ms){ if(ft)clearInterval(ft);
     var steps=24,from=bgmEl.volume,dt=Math.max(10,ms/steps),i=0;
     ft=setInterval(function(){i++;bgmEl.volume=Math.max(0,Math.min(1,from+(to-from)*i/steps));
       if(i>=steps){clearInterval(ft);ft=null;}},dt);}
   return {
-    start:function(){started=true; if(bgmEl.src){bgmEl.currentTime=0;bgmEl.play().catch(function(){});fade(muted?0:VOL,1500);}},
-    setMute:function(m){muted=m;fade(m?0:VOL,300);},
+    start:function(){started=true; if(bgmEl.src){bgmEl.currentTime=0;tryPlay();fade(muted?0:VOL,1500);}},
+    setMute:function(m){muted=m;fade(m?0:VOL,300);label();},
     suspend:function(){ if(started) bgmEl.pause(); },
-    resumeCtx:function(){ if(started&&bgmEl.src) bgmEl.play().catch(function(){}); },
+    resumeCtx:function(){ if(started&&bgmEl.src) tryPlay(); },
+    get blocked(){return blocked;},
     get muted(){return muted;}
   };
 }
@@ -247,8 +254,12 @@ document.getElementById('replay').onclick=replay;
 document.getElementById('mode').onclick=function(){setManual(!manual);};
 document.getElementById('full').onclick=function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();};
 document.getElementById('spd').oninput=function(e){speed=parseFloat(e.target.value);};
-document.getElementById('mute').onclick=function(){if(!SCORE)return;var m=!SCORE.muted;SCORE.setMute(m);
-  this.textContent=m?'🔇 靜音':'🔊 配樂';};
+document.getElementById('mute').onclick=function(){if(!SCORE)return;
+  if(SCORE.blocked){if(paused&&idx<SCENES.length)resume();else SCORE.resumeCtx();return;}
+  SCORE.setMute(!SCORE.muted);};
+/* 配樂被瀏覽器擋下時，點畫面任何地方或按鍵都會開始播放（暫停中除外） */
+function unlock(e){if(SCORE&&SCORE.blocked&&!paused&&e.target.id!=='mute')SCORE.resumeCtx();}
+document.addEventListener('click',unlock);document.addEventListener('keydown',unlock);
 stage.addEventListener('click',function(){if(manual)manualNext();});
 document.addEventListener('keydown',function(e){
   if(e.code==='Space'||e.code==='ArrowRight'){e.preventDefault();if(manual)manualNext();else(paused?resume():pause());}
