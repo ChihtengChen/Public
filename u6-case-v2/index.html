@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="臺中科大 AIBILA 研究室 Allen 老師">
+<meta name="description" content="《永續賦能》教學案例：中科綠領精密的減碳第一年。盤查、產品碳足跡、減量規劃到查證，用同一家公司走完一遍。">
+<title>U6 中科綠領案例 · 學員導讀 ＆ 案例背景</title>
+<style>
+:root{--p:#E76F51;--pd:#B8472B;--s:#2A9D8F;--sd:#1F7A70;--a:#E9C46A;--ink:#264653;--mut:#4F7073;--soft:#FDFAF6;--pl:#FCEEE8;--sl:#E8F5F2;--bd:#D9D9D9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.8 "Microsoft JhengHei","微軟正黑體","Noto Sans TC","PingFang TC",sans-serif;background:var(--soft);color:var(--ink)}
+a{color:var(--sd)}header{background:var(--ink);color:#fff;padding:64px 40px 26px;border-top:6px solid var(--p)}header>div{max-width:1000px;margin:0 auto}
+.crumb{font-size:14px;color:#FFD27A}header h1{margin:6px 0;font-size:30px;line-height:1.35}.sub{font-size:15px;color:#dbe7e8}
+.tabs{position:sticky;top:0;z-index:100;background:#1d3641;display:flex;justify-content:center;gap:4px}.tab-btn{background:none;border:0;border-top:4px solid transparent;color:#dbe7e8;font:inherit;padding:11px 28px;cursor:pointer}.tab-btn.active{background:var(--soft);color:var(--ink);font-weight:700;border-top-color:var(--p)}.tab-btn:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+main{max-width:1000px;margin:0 auto;padding:30px 28px 80px}.tab-panel{display:none}.tab-panel.active{display:block}.tab-panel [id]{scroll-margin-top:66px}
+h1{font-size:26px;line-height:1.4}main h1{margin:0 0 18px}h2{font-size:22px;margin:42px 0 14px;padding-left:14px;border-left:6px solid var(--p);line-height:1.4}h3{font-size:18px;color:var(--sd);margin:28px 0 10px}h4{margin:0 0 6px;font-size:16.5px;color:var(--pd)}
+blockquote{margin:16px 0;padding:10px 18px;background:var(--pl);border-left:5px solid var(--p);border-radius:0 8px 8px 0}blockquote p{margin:6px 0}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}th{background:var(--sd);color:#fff;text-align:left;padding:9px 12px}td{border:1px solid var(--bd);padding:8px 12px;vertical-align:top}tr:nth-child(even) td{background:#f8fbfa}
+figure{margin:18px 0}img{max-width:100%;height:auto;display:block;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:8px}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+details{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700;color:var(--sd)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0;counter-reset:f}.flow li{counter-increment:f;background:var(--sl);border:2px solid var(--s);border-radius:10px;text-align:center;padding:10px 4px}.flow li::before{content:counter(f);display:block;font-weight:700;color:var(--pd)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}.step{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--p);border-radius:10px;padding:14px 18px}.step p{margin:6px 0;font-size:15px}.like{color:var(--mut)}
+.chain{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:12px;margin:14px 0}.chain>div{background:#fff;border:2px dashed var(--s);border-radius:10px;padding:12px 16px}.chain .me{border:2px solid var(--p);background:var(--pl)}.chain p{margin:4px 0 0;font-size:15px}
+.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.tasks a{background:#fff;border:1px solid var(--bd);border-left:5px solid var(--s);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--ink)}.tasks a:hover{border-color:var(--p)}.tasks span,.tasks b,.tasks small{display:block}.tasks span{font-size:14px;color:var(--pd);font-weight:700}.tasks small{font-size:14px;color:var(--mut)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.toc a{background:#fff;border:1px solid var(--s);border-radius:18px;padding:4px 14px;font-size:14.5px;text-decoration:none}
+footer{background:var(--ink);color:#dbe7e8;text-align:center;padding:20px 20px 64px;font-size:14px}footer a{color:#FFD27A}
+.fx{position:fixed;z-index:200;padding:6px 13px;background:#fffffff0;color:var(--ink);font-size:13px;text-decoration:none;border:1px solid var(--bd);border-radius:20px}
+@media(max-width:700px){header{padding:58px 18px 20px}header h1{font-size:24px}main{padding:22px 16px 70px}.tab-btn{flex:1;padding:11px 8px}.flow{grid-template-columns:repeat(3,1fr)}.steps,.chain{grid-template-columns:1fr}.tasks{grid-template-columns:1fr 1fr}table{font-size:14px}.tw table{min-width:500px}h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.tabs,.fx{display:none}.tab-panel{display:block}}
+</style>
+</head>
+<body>
+<a href="../" class="fx" style="top:12px;right:12px">← 個人首頁</a>
+<header><div>
+  <div class="crumb">U6 · 淨零碳管理實作 · 中科綠領精密</div>
+  <h1>四封信：中科綠領精密的減碳第一年</h1>
+  <div class="sub">盤查 → 產品碳足跡 → 減量規劃 → 查證　·　臺中科大 AIBILA 研究室 Allen 老師　·　搭配《永續賦能》第 4～6 章</div>
+</div></header>
+<nav class="tabs" role="tablist" aria-label="案例頁籤">
+  <button class="tab-btn active" data-tab="intro" role="tab" aria-selected="true" aria-controls="intro">📖 學員導讀</button>
+  <button class="tab-btn" data-tab="bg" role="tab" aria-selected="false" aria-controls="bg">📋 案例背景</button>
+</nav>
+<main>
+<section id="intro" class="tab-panel active" role="tabpanel">
+<h1>學員導讀｜認識中科綠領精密與一顆高強度螺栓</h1>
+<blockquote><p><strong>怎麼使用：</strong>上課前花 30 分鐘讀完這一頁，先對公司和製程有感覺，再切換到<a href="#bg">「案例背景」</a>看完整的資料與任務。</p>
+<p><strong>提醒：</strong>中科綠領精密是<strong>虛構的教學案例</strong>，數據、係數與價格都是教學示意，不代表任何真實企業。</p></blockquote>
+<h2 id="ask">一、先問你一個問題</h2>
+<p>你現在坐的椅子、用的筆電、騎的機車、住的房子，有一樣東西它們全都用到了：<strong>扣件（fastener）</strong>，也就是螺絲、螺栓、螺帽這些小五金。</p>
+<p>這麼小的東西，為什麼要算它的碳排放？因為有人開始問了：</p>
+<ul><li><strong>歐盟碳邊境調整機制（Carbon Border Adjustment Mechanism, CBAM）</strong>把螺絲、螺栓等鋼鐵下游產品納入範圍，2026 年起進入正式實施階段。</li>
+<li><strong>國際品牌客戶</strong>要求供應商交出經過第三方查證的盤查結果。</li>
+<li><strong>國內法規</strong>也要求達到門檻的企業，登錄自己的排放量。</li></ul>
+<p>中科綠領精密，就是同時收到這些要求的一家公司。</p>
+<h2 id="meet">二、認識中科綠領精密</h2>
+<div class="tw"><table><thead><tr><th>項目</th><th>內容（教學假設）</th></tr></thead><tbody>
+<tr><td>地點與規模</td><td>位於台中的機械零件廠，上櫃公司，員工 300 人</td></tr>
+<tr><td>據點</td><td>甲廠、乙廠、丙廠，加上一個總公司</td></tr>
+<tr><td>年產量</td><td>2025 年約 2 萬公噸</td></tr>
+<tr><td>主要產品</td><td>高強度螺栓（甲廠）、汽車用扣件（乙廠成型、甲廠熱處理）、家用螺絲組（丙廠）</td></tr>
+<tr><td>下一步</td><td>規劃新建丁廠，把熱處理等高耗能產線移進去</td></tr></tbody></table></div>
+<figure><a href="plant_3d.webp" target="_blank" rel="noopener"><img src="plant_3d.webp" width="2000" height="776" alt="中科綠領精密廠區立體圖：甲廠生產高強度螺栓，一棟倉庫租給物流公司；乙廠生產汽車用扣件，廢水場委外操作；丙廠分裝家用螺絲組，屋頂租出去裝太陽能；總公司有公務車"></a><figcaption>廠區立體圖（教學示意，點圖可放大）</figcaption></figure>
+<h3>四封信，把你找來了</h3>
+<p>2025 年底，總經理桌上同時出現三項要求：德國品牌客戶要<strong>組織盤查</strong>，環境部要<strong>登錄排放量</strong>，金管會要<strong>揭露盤查資訊</strong>。組織盤查做完，第四封信接著寄到：德國扣件進口商要高強度螺栓的<strong>產品碳足跡</strong>。</p>
+<p>總經理決定成立「永續推動小組」。<strong>你就是小組的成員。</strong></p>
+<h2 id="process">三、一顆高強度螺栓，是怎麼做出來的？</h2>
+<p>一捲鋼線材從進料到出貨，在甲廠走過六道工序：</p>
+<ol class="flow"><li><b>線材進料</b></li><li><b>抽線</b></li><li><b>冷鍛成型</b></li><li><b>熱處理</b></li><li><b>電鍍鋅</b></li><li><b>包裝</b></li></ol>
+<div class="steps"><div class="step"><h4>① 線材進料</h4><p><strong>在做什麼？</strong>鋼線材用卡車從 200 公里外運進廠。</p><p><strong>碳從哪裡來？</strong>倉儲本身幾乎不排碳，但<strong>鋼材在上游煉鋼時已經排過一次碳</strong>，運進來的路上又用了一次燃料。</p><p class="like"><strong>生活類比：</strong>像買一袋麵粉回家做麵包：種小麥、磨麵粉的排放，早就發生在你看不到的地方。</p></div><div class="step"><h4>② 抽線</h4><p><strong>在做什麼？</strong>把粗的鋼線材拉成需要的線徑。</p><p><strong>碳從哪裡來？</strong>主要是<strong>用電</strong>，過程會產生鋼屑。</p><p class="like"><strong>生活類比：</strong>像把黏土搓成細長條，愈搓愈細。</p></div><div class="step"><h4>③ 冷鍛成型</h4><p><strong>在做什麼？</strong>在常溫下用高壓機具，把鋼線擠壓成螺栓的形狀。</p><p><strong>碳從哪裡來？</strong>主要是<strong>用電</strong>，也會產生鋼屑。</p><p class="like"><strong>生活類比：</strong>像用印章用力壓在黏土上，壓一次就成形。</p></div><div class="step"><h4>④ 熱處理</h4><p><strong>在做什麼？</strong>加熱再淬火，讓螺栓變硬，後面還有一道清洗。</p><p><strong>碳從哪裡來？</strong>同時用<strong>天然氣和電</strong>，還會產生廢水。乙廠的汽車用扣件也送來同一條線處理。</p><p class="like"><strong>生活類比：</strong>像烤麵包：進去是軟的，出來就定型。</p></div><div class="step"><h4>⑤ 電鍍鋅</h4><p><strong>在做什麼？</strong>在表面鍍上一層鋅，用來防鏽。</p><p><strong>碳從哪裡來？</strong>用<strong>電、鋅、藥劑和水</strong>，產生的污泥、廢液要委外處理。</p><p class="like"><strong>生活類比：</strong>像替腳踏車上一層防鏽漆。</p></div><div class="step"><h4>⑥ 包裝</h4><p><strong>在做什麼？</strong>裝箱、上棧板，準備出貨。</p><p><strong>碳從哪裡來？</strong>用<strong>電、紙箱和棧板</strong>。</p><p class="like"><strong>生活類比：</strong>像寄包裹：箱子和緩衝材，也是這件商品的一部分。</p></div></div>
+<blockquote><p><strong>用一句話記住：進料 → 抽線 → 冷鍛 → 熱處理 → 電鍍 → 包裝。</strong></p><p>先猜猜看：這顆螺栓的碳，是「做出來」的多，還是「買進來」的多？把答案寫下來，做到任務 4 時再用數字確認。</p></blockquote>
+<h2 id="chain">四、這家公司跟誰有關係？</h2>
+<p>一家工廠從來不是孤島。先看清楚左鄰右舍，後面判斷「算不算我們的」才有依據。</p>
+<div class="chain"><div><b>上游</b><p>鋼線材、鋅、包材的供應商；天然氣公司；台電</p></div><div class="me"><b>中科綠領精密</b><p>甲廠、乙廠、丙廠、總公司</p></div><div><b>下游</b><p>德國扣件進口商、國際品牌客戶、五金賣場</p></div></div>
+<p>還有幾位「住在廠區裡的鄰居」，最容易讓人猶豫：</p>
+<ul><li><strong>物流公司</strong>：租用甲廠的一棟倉庫，自己營運、自己付電費；成品也是委外物流送的。</li><li><strong>廢水場的操作廠商</strong>：在乙廠裡替公司操作，但設備屬於公司，水電也由公司付。</li><li><strong>能源業者</strong>：租用丙廠的屋頂裝太陽能板，電力全數賣給台電。</li></ul>
+<h2 id="questions">五、案例給你的 5 個挑戰問題</h2>
+<p>先寫下自己的想法，再打開「思考方向」。這裡不放答案，答案會在六個任務裡一步一步算出來。</p>
+<div class="q"><p><strong>Q1.</strong> 四封信要的，是同一份數字嗎？</p><details><summary>思考方向</summary><p>先看每封信問的是「一家公司」還是「一種產品」，再看它要求依哪一個標準。 → <a href="#letters">到案例背景找資料</a></p></details></div><div class="q"><p><strong>Q2.</strong> 甲廠有一棟倉庫租給物流公司，對方自己營運、自己付電費。這些用電要算進來嗎？</p><details><summary>思考方向</summary><p>先問「誰有營運控制權」，再問「排放發生在哪裡」。 → <a href="#boundary">到案例背景找資料</a></p></details></div><div class="q"><p><strong>Q3.</strong> 化糞池為什麼會出現在碳盤查裡？</p><details><summary>思考方向</summary><p>想想污水在沒有氧氣的地方分解，會產生哪一種氣體，它的全球暖化潛勢（GWP）又是多少。 → <a href="#inventory">到案例背景找資料</a></p></details></div><div class="q"><p><strong>Q4.</strong> 把全公司的排放量除以總產量，就是每公噸螺栓的碳足跡嗎？</p><details><summary>思考方向</summary><p>三個廠做的是不同的產品，走過的製程一樣嗎？上游的鋼材有沒有算進去？ → <a href="#cfp">到案例背景找資料</a></p></details></div><div class="q"><p><strong>Q5.</strong> 七份減量提案都說自己很重要，錢只有這麼多，你會先問什麼？</p><details><summary>思考方向</summary><p>把投資、每年省下的錢和減量放在一起，換算成同一個單位再比較。 → <a href="#reduction">到案例背景找資料</a></p></details></div>
+<h2 id="map">六、學習地圖：六個任務</h2>
+<div class="tasks"><a href="#boundary"><span>任務 1</span><b>畫邊界</b><small>哪些設施算我們的？</small></a><a href="#inventory"><span>任務 2</span><b>算排放</b><small>12 個排放源，各排了多少？</small></a><a href="#report"><span>任務 3</span><b>交得出去</b><small>別人看得懂、查得到嗎？</small></a><a href="#cfp"><span>任務 4</span><b>螺栓的碳足跡</b><small>一公噸螺栓，背後排了多少？</small></a><a href="#reduction"><span>任務 5</span><b>減量藍圖</b><small>錢有限，先改哪一個？</small></a><a href="#verify"><span>任務 6</span><b>查證演練</b><small>有人來查，站得住腳嗎？</small></a></div>
+<p><strong>任務 1～3</strong> 看整家公司，用的是 ISO 14064-1；<strong>任務 4</strong> 看一公噸螺栓，用的是 ISO 14067；<strong>任務 5</strong> 把數字變成決策；<strong>任務 6</strong> 換你站在查驗人員的位置。</p>
+<h2 id="mind">七、給同學的 3 個心理準備</h2>
+<p><strong>① 你要建立的是「證據鏈」，不只是答案。</strong><br>每個數字都要指得出來源：哪一張單據、哪一個係數、哪一個年度。</p>
+<p><strong>② 標準條文是溝通的語言。</strong><br>有爭議的時候，能說出「依營運控制法，這個設施應該納入」，對方就知道你的判斷從哪裡來。</p>
+<p><strong>③ 這套方法帶得走。</strong><br>汽車零件、工具機、塑膠射出、電子製造，只要面對客戶的永續要求，走的都是同一套步驟。</p>
+<h2 id="prep">八、預習作業（選做）</h2>
+<ol><li><strong>觀察：</strong>看看身邊的一件家具或電器，數數上面有幾顆螺絲。如果要算其中一顆的碳足跡，你需要哪些資訊？</li><li><strong>找一找：</strong>在立體圖上圈出三個你覺得「會排碳」的地方，寫下它燒什麼、漏什麼，或用了什麼電。</li><li><strong>換成自己的：</strong>想一個你熟悉的地方，例如學校、打工的店，最可能漏掉的排放源是什麼？</li></ol>
+<h2 id="more">九、接下來</h2>
+<ul><li>完整的情境、資料與 27 個小題：切換到<a href="#bg">「案例背景」</a>。</li>
+<li>修課同學登入課程網站，可以使用有旁白的互動簡報，並下載作業手冊與工作底稿：<a href="https://netzero-plan.pages.dev/units/U6_中科扣件實作/" target="_blank" rel="noopener">淨零碳規劃與管理</a>、<a href="https://netzero-smart.pages.dev/units/U6_中科扣件實作/" target="_blank" rel="noopener">智慧永續</a>。</li>
+<li>想看較早的案例：<a href="../u6-case/">中科扣件案例</a>。那是另一家虛構公司，規模、產品與係數都不同，數字請不要混用。</li></ul>
+</section>
+<section id="bg" class="tab-panel" role="tabpanel">
+<h1>案例背景｜情境、資料與六個任務</h1>
+<nav class="toc" aria-label="案例背景章節"><a href="#guide">使用說明</a><a href="#letters">四封信</a><a href="#company">認識中科綠領精密</a><a href="#boundary">任務 1</a><a href="#inventory">任務 2</a><a href="#report">任務 3</a><a href="#cfp">任務 4</a><a href="#reduction">任務 5</a><a href="#verify">任務 6</a><a href="#reply">回信給總經理</a><a href="#appendix">附錄</a></nav>
+<blockquote>
+<p><strong>給你的角色</strong>：你是中科綠領精密「永續推動小組」的成員。這一年，你要把碳算清楚、把減量排出先後，最後讓別人查得過。</p>
+</blockquote>
+<h2 id="guide">一、使用說明</h2>
+<p>本個案搭配《永續賦能：淨零碳規劃管理基礎》第 4～6 章使用。全書用同一家虛構公司說明觀念，這份個案則把它的原始資料交給你，請你自己走完一遍：<strong>盤查 → 產品碳足跡 → 減量規劃 → 查證</strong>。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>任務</th>
+<th>你要交出什麼</th>
+<th>對應章節</th>
+<th>工作底稿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1　畫邊界</td>
+<td>邊界判斷表</td>
+<td>4.2</td>
+<td>作業手冊</td>
+</tr>
+<tr>
+<td>2　算排放</td>
+<td>排放源清單、排放量計算表</td>
+<td>4.3.1–4.3.5</td>
+<td>工作表 1–3</td>
+</tr>
+<tr>
+<td>3　交得出去</td>
+<td>數據品質評分、清冊、報告書重點</td>
+<td>4.3.3、4.3.6–4.4</td>
+<td>工作表 4–6</td>
+</tr>
+<tr>
+<td>4　螺栓的碳足跡</td>
+<td>盤查清單、分配計算、熱點與敏感度</td>
+<td>5.1–5.4</td>
+<td>工作表 7–9</td>
+</tr>
+<tr>
+<td>5　減量藍圖</td>
+<td>熱點排序、邊際減量成本曲線、第一年方案</td>
+<td>6.1–6.4</td>
+<td>工作表 10–12</td>
+</tr>
+<tr>
+<td>6　查證演練</td>
+<td>觀察項記錄表、修正紀錄</td>
+<td>4.1.6、4.4.3</td>
+<td>作業手冊</td>
+</tr>
+</tbody>
+</table></div>
+<p>三個約定：</p>
+<ul>
+<li><strong>公司與數據都是教學虛構</strong>。排放係數、成本、價格為教學示意值，不代表任何真實企業；實務上請用主管機關最新公告。</li>
+<li><strong>每個數字都要指得出來源</strong>：哪一張單據、哪一個係數、哪一個年度。這就是查證時的「證據鏈」。</li>
+<li><strong>核對值放在附錄</strong>。先自己算，再翻到最後對答案；數字不一樣時，先找是哪一步不同，這個過程最有收穫。</li>
+</ul>
+<h2 id="letters">二、四封信</h2>
+<p>2025 年底，總經理桌上同時出現三項要求。它們都和「盤查」有關，但依循的規範、期限和第三方檢查的方式都不一樣。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>寄件人</th>
+<th>內容</th>
+<th>期限或條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 德國品牌客戶</strong></td>
+<td>主要供應商應提供依 ISO 14064-1 編製、並經獨立第三方查證的組織盤查，至少涵蓋範疇一與範疇二</td>
+<td>自下一年度起</td>
+</tr>
+<tr>
+<td><strong>② 環境部</strong></td>
+<td>三個廠年用電約 2,400 萬度，達到擴大盤查登錄的製造業門檻，須首次登錄 2025 年排放量</td>
+<td>2026 年 4 月 30 日前</td>
+</tr>
+<tr>
+<td><strong>③ 金融監督管理委員會</strong><br>（金管會）</td>
+<td>上櫃公司依永續發展路徑圖，逐年揭露盤查資訊，再逐步經過查證／確信（assurance）</td>
+<td>依資本額分階段</td>
+</tr>
+</tbody>
+</table></div>
+<p>組織盤查做完，第四封信接著寄到：</p>
+<blockquote>
+<p><strong>④ 德國扣件進口商</strong>：「請提供高強度螺栓的產品碳足跡，依 ISO 14067 計算，說明系統邊界、數據來源與電力的處理方式，並附第三方查證聲明。」</p>
+</blockquote>
+<p>總經理把四封信放在一起，問了三個問題：</p>
+<blockquote>
+<p>「他們要的，是同一份數字嗎？」<br />
+「花了這麼多力氣算出來，除了交給別人，對我們自己有什麼用？」<br />
+「如果有人來查，我們站得住腳嗎？」</p>
+</blockquote>
+<p>用四步整理這個情境：</p>
+<ul>
+<li><strong>情境現況（Situation）</strong>：客戶、環境部、金管會同時要求盤查，進口商還要產品的碳足跡。</li>
+<li><strong>複雜衝突（Complication）</strong>：四方的規範、範圍與期限不同；公司第一次做，數據散在各部門，預算也有限。</li>
+<li><strong>問題釐清（Question）</strong>：怎麼用一套制度回應四封信？算完之後，先改哪一個？</li>
+<li><strong>回應行動（Answer）</strong>：成立永續推動小組，由廠務經理擔任召集人，依六個任務，從邊界一路做到查證。</li>
+</ul>
+<h2 id="company">三、認識中科綠領精密</h2>
+<h3>公司基本資料</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>內容（教學假設）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公司</td>
+<td>中科綠領精密（虛構），位於台中的機械零件廠，上櫃公司，產品外銷國際品牌</td>
+</tr>
+<tr>
+<td>規模</td>
+<td>實收資本額約 30 億元；2025 年總產量約 2 萬公噸、營業收入約 40 億元；員工 300 人</td>
+</tr>
+<tr>
+<td>主要產品</td>
+<td><strong>高強度螺栓</strong>：合金鋼、熱處理、電鍍鋅，甲廠生產，年產 12,000 公噸，三成外銷德國<br><strong>汽車用扣件</strong>：乙廠成型、甲廠熱處理，年產 8,000 公噸（含少量其他產品）<br><strong>家用螺絲組</strong>：丙廠加工與分裝，在五金賣場賣給一般民眾</td>
+</tr>
+<tr>
+<td>資料年度</td>
+<td>2024 年：內部試算，未經查證<br>2025 年：第一份完整、將接受查證的盤查</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>規劃新建丁廠，把熱處理等高耗能產線移入；完工後全公司年排放預估約 3.2 萬公噸，其中丁廠約 2.8 萬公噸</td>
+</tr>
+</tbody>
+</table></div>
+<h3>四個據點，各有一個「眉角」</h3>
+<figure><a href="plant_3d.webp" target="_blank" rel="noopener"><img alt="圖 1　廠區立體圖（3D，教學示意）：為了一次看完，把四個據點畫在一起" src="plant_3d.webp" width="2000" height="776" loading="lazy"></a><figcaption>圖 1　廠區立體圖（3D，教學示意）：為了一次看完，把四個據點畫在一起（點圖可放大）</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>據點</th>
+<th>主要產線與設施</th>
+<th>邊界上的特殊狀況</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>甲廠</strong></td>
+<td>高強度螺栓產線（抽線、冷鍛、熱處理、電鍍鋅、包裝）；天然氣熱處理爐，也處理乙廠送來的汽車用扣件；冰水主機；2025 年起裝設分區電表</td>
+<td>一棟倉庫租給物流公司，由對方獨立營運、自付電費</td>
+</tr>
+<tr>
+<td><strong>乙廠</strong></td>
+<td>汽車用扣件成型（冷鍛、搓牙）；鍋爐，2024 年底由重油改為天然氣；廢水處理場（好氧處理）</td>
+<td>廢水場委外操作，但設備屬公司、水電由公司付</td>
+</tr>
+<tr>
+<td><strong>丙廠</strong></td>
+<td>家用螺絲組加工與分裝；成品倉；冰水主機</td>
+<td>屋頂租給能源業者裝太陽能板，電力全數賣給台電</td>
+</tr>
+<tr>
+<td><strong>總公司</strong></td>
+<td>公務車</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>一顆高強度螺栓，怎麼做出來</h3>
+<p>一捲鋼線材從進料到出貨，在甲廠走過六道工序。每一道用什麼能源、產出什麼廢棄物，就是後面盤查和碳足跡要追的線索。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>工序</th>
+<th>投入</th>
+<th>產出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 線材進料</td>
+<td>鋼線材 1.15 公噸，卡車運 200 公里</td>
+<td>—</td>
+</tr>
+<tr>
+<td>② 抽線</td>
+<td>用電</td>
+<td>鋼屑</td>
+</tr>
+<tr>
+<td>③ 冷鍛成型</td>
+<td>用電</td>
+<td>鋼屑</td>
+</tr>
+<tr>
+<td>④ 熱處理</td>
+<td>用電、天然氣；淬火後還有一道清洗</td>
+<td>廢水</td>
+</tr>
+<tr>
+<td>⑤ 電鍍鋅</td>
+<td>用電、鋅、藥劑、水</td>
+<td>污泥、廢液（委外處理）</td>
+</tr>
+<tr>
+<td>⑥ 包裝</td>
+<td>用電、紙箱、棧板</td>
+<td><strong>1 公噸螺栓</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>記住一個猜想，等任務 4 用數字確認：<strong>這顆螺栓的碳，是「做出來」的多，還是「買進來」的多？</strong></p>
+<h2 id="boundary">四、任務 1　畫邊界</h2>
+<p>推動小組第一次開會，各廠代表把問題攤在桌上：</p>
+<blockquote>
+<p>甲廠：「倉庫租給物流公司，他們自己管、自己付電費，要算嗎？」<br />
+乙廠：「廢水場委外操作，但設備是我們的，水電也是我們付。這算誰的？」<br />
+丙廠：「屋頂上有綠電，可以拿來抵我們的排放嗎？」<br />
+採購：「成品是委外物流送的，還有我們買的鋼材，要算嗎？」</p>
+</blockquote>
+<p>畫邊界要分兩步，兩步問的問題不同：</p>
+<ul>
+<li><strong>組織邊界（organizational boundary）</strong>：哪些<strong>設施</strong>算我們的？用廠區平面圖畫出一條線。</li>
+<li><strong>報告邊界（reporting boundary）</strong>：線裡面的設施，以及和營運有關的活動，會產生哪些<strong>排放</strong>？各歸哪一個類別？</li>
+</ul>
+<figure><a href="plant_2d.webp" target="_blank" rel="noopener"><img alt="圖 2　廠區平面圖（2D，教學示意）：虛線方框是埋在地下的化糞池" src="plant_2d.webp" width="2000" height="627" loading="lazy"></a><figcaption>圖 2　廠區平面圖（2D，教學示意）：虛線方框是埋在地下的化糞池（點圖可放大）</figcaption></figure>
+<p>平面圖看得到範圍，卻容易漏掉屋頂和地下。畫線之前，請把圖 2 和圖 1 對照著看。</p>
+<p><strong>你的任務</strong></p>
+<ol>
+<li>公司採用哪一種彙總方法？說明理由。</li>
+<li>先在圖 2 用紅筆畫出組織邊界，再完成邊界判斷表：是否納入、屬於哪一類別、理由是什麼。</li>
+<li>員工通勤這次不納入，請寫一段能放進報告書的說明。</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>情境</th>
+<th>納入？</th>
+<th>類別</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲廠出租倉庫的用電</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>乙廠委外操作的廢水場</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>丙廠屋頂出租的太陽能板</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>公務車、柴油堆高機</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>外購台電電力</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>委外物流運送成品</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>採購的鋼線材</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>員工通勤</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>提示</strong>：先問「誰有營運控制權」，再問「排放發生在哪裡」。間接排放要不要納入，用顯著性（significance）準則判斷：量大不大、數據拿不拿得到、減不減得動、客戶或法規有沒有要求。</p>
+</blockquote>
+<h2 id="inventory">五、任務 2　找到源頭，算出排放</h2>
+<h3>走過三個廠，留下一張清單</h3>
+<p>推動小組拿著圖 2 走過三個廠區，每到一處只問三句話：「什麼在燒？什麼會漏？電從哪裡來？」最後列出類別 1、2 的 12 個排放源（S01～S12）。S13～S19 是類別 3、4，給想多走一步的組別練習。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>排放源</th>
+<th>2024 年</th>
+<th>2025 年</th>
+<th>單位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>甲廠熱處理爐　天然氣</td>
+<td>240,000</td>
+<td>250,000</td>
+<td>m³</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>乙廠鍋爐　天然氣</td>
+<td>—</td>
+<td>50,000</td>
+<td>m³</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>乙廠鍋爐　重油</td>
+<td>45,000</td>
+<td>—</td>
+<td>公升</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>三廠堆高機　柴油</td>
+<td>27,600</td>
+<td>28,800</td>
+<td>公升</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>三廠緊急發電機　柴油</td>
+<td>1,600</td>
+<td>1,200</td>
+<td>公升</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>總公司公務車　汽油</td>
+<td>14,200</td>
+<td>15,000</td>
+<td>公升</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>甲廠冰水主機　HFC-134a</td>
+<td>300</td>
+<td>300</td>
+<td>kg 填充量</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>丙廠冰水主機　HFC-134a</td>
+<td>200</td>
+<td>200</td>
+<td>kg 填充量</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>三廠化糞池　CH₄</td>
+<td>290</td>
+<td>300</td>
+<td>人</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>三廠 CO₂ 滅火器</td>
+<td>10</td>
+<td>0</td>
+<td>kg CO₂</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>乙廠廢水處理場</td>
+<td>好氧處理</td>
+<td>好氧處理</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>三廠外購電力</td>
+<td>23,500,000</td>
+<td>24,000,000</td>
+<td>度</td>
+</tr>
+</tbody>
+</table></div>
+<h3>係數與換算</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>係數（教學示意）</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外購電力</td>
+<td>2024 年 0.474；2025 年 <strong>0.466</strong> kgCO₂e／度</td>
+<td>經濟部能源署公告；2025 年用產業別係數</td>
+</tr>
+<tr>
+<td>天然氣</td>
+<td>2.1 kgCO₂e／m³</td>
+<td>已合併低位熱值與單位熱量係數</td>
+</tr>
+<tr>
+<td>重油</td>
+<td>3.1 kgCO₂e／公升</td>
+<td>只用在 2024 年</td>
+</tr>
+<tr>
+<td>柴油</td>
+<td>2.6 kgCO₂e／公升</td>
+<td>堆高機與發電機共用</td>
+</tr>
+<tr>
+<td>汽油</td>
+<td>2.26 kgCO₂e／公升</td>
+<td>公務車</td>
+</tr>
+<tr>
+<td>HFC-134a</td>
+<td>年逸散率 8.5%；GWP 1,300</td>
+<td>冰水主機；IPCC AR5</td>
+</tr>
+<tr>
+<td>化糞池 CH₄</td>
+<td>3.825 kg CH₄／人年；GWP 28</td>
+<td>生物質分解的甲烷</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>你的任務</strong></p>
+<ol start="4">
+<li>先把 S01～S12 標在圖 2 上，寫出每一項數據要看什麼單據、向誰拿；再用「<strong>① 找活動數據 → ② 乘係數（與 GWP）→ ③ 換單位</strong>」算出 2024、2025 年每個排放源的排放量。</li>
+<li>天然氣供應商只給高位熱值：第一批 120,000 m³、9,800 kcal／m³；第二批 180,000 m³、9,600 kcal／m³。加權平均的<strong>低位熱值</strong>是多少？</li>
+<li>廠務課長說：「今年買了一批電證分離的再生能源憑證，外購電力可以用零計算。」你怎麼回覆？</li>
+<li>2025 年和 2024 年相比，總排放和每公噸產品的排放強度各怎麼變？為什麼方向不一樣？（2024 年產量 1.9 萬公噸，2025 年 2 萬公噸）</li>
+</ol>
+<h3>延伸練習：把眼光放到工廠外</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>排放源</th>
+<th>2025 年活動數據</th>
+<th>係數（教學示意）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S13</td>
+<td>鋼線材進廠運輸</td>
+<td>23,000 公噸 × 200 km</td>
+<td>0.15 kgCO₂e／延噸公里</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>成品配送（委外物流）</td>
+<td>20,000 公噸 × 80 km</td>
+<td>0.15 kgCO₂e／延噸公里</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>員工通勤</td>
+<td>300 人 × 250 天 × 30 km</td>
+<td>0.187 kgCO₂e／人公里</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>商務差旅</td>
+<td>高鐵 40,000、航班 180,000 人公里</td>
+<td>高鐵 0.0245、航班 0.148</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>採購鋼線材</td>
+<td>23,000 公噸</td>
+<td>2.10 kgCO₂e／kg</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>採購鋅與包材</td>
+<td>鋅 120 公噸、包材 600 公噸</td>
+<td>鋅 3.5、包材 1.2 kgCO₂e／kg</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>污泥、廢液委外處理</td>
+<td>500 公噸</td>
+<td>0.45 kgCO₂e／kg</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="8">
+<li>光是採購鋼線材（S17），就是類別 1＋2 合計的幾倍？這件事會怎麼影響任務 5？</li>
+</ol>
+<h2 id="report">六、任務 3　讓別人看得懂、查得到</h2>
+<h3>三個會讓報告站不住腳的地方</h3>
+<p>推動小組翻開報告書草稿，發現三個問題：</p>
+<ul>
+<li>電力係數只寫「引用經濟部能源署係數」。</li>
+<li>員工通勤沒有納入，卻沒有寫理由。</li>
+<li>柴油用量由採購單加總：期初庫存 0、全年採購 31,200 公升、年底盤點還有 1,200 公升。</li>
+</ul>
+<p><strong>你的任務</strong></p>
+<ol start="9">
+<li>修正上面三個地方。柴油的實際使用量是多少？直接用採購量，會高估多少排放？</li>
+<li>用環境部的 <strong>A1 × A2 × A3</strong> 為六類排放源評分，算出加權總分與等級。</li>
+<li>為什麼用 2025 年當基準年，而不是 2024 年？</li>
+<li>下列情況，基準年要不要重算？（a）自建丁廠；（b）改為併購一家既有工廠；（c）乙廠鍋爐改燒天然氣。</li>
+<li>填好排放清冊：排放量、生質 CO₂、移除量，三種數字分開填。</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>評分因子</th>
+<th>1 分</th>
+<th>2 分</th>
+<th>3 分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1</strong> 活動數據種類</td>
+<td>連續量測</td>
+<td>定期量測</td>
+<td>自行推估</td>
+</tr>
+<tr>
+<td><strong>A2</strong> 數據可信度</td>
+<td>每年外部校正 1 次以上</td>
+<td>校正少於每年 1 次</td>
+<td>未量測的估計值</td>
+</tr>
+<tr>
+<td><strong>A3</strong> 排放係數種類</td>
+<td>自廠、質量平衡</td>
+<td>製造廠、區域</td>
+<td>國家、國際</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cfp">七、任務 4　一公噸螺栓的碳足跡</h2>
+<p>環安課長想省點力氣：</p>
+<blockquote>
+<p>「把 12,013 公噸除以總產量，就是每公噸螺栓的碳足跡，直接回給客戶就好了吧？」</p>
+</blockquote>
+<p>廠長也有疑問：</p>
+<blockquote>
+<p>「算出來之後，這個數字和給進口商申報 CBAM 的，是不是同一個？」</p>
+</blockquote>
+<h3>研究設定</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>設定（教學示意）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宣告單位</td>
+<td>1 公噸高強度螺栓（部分碳足跡）</td>
+</tr>
+<tr>
+<td>系統邊界</td>
+<td>搖籃到大門（Cradle to Gate）：原料取得＋製造</td>
+</tr>
+<tr>
+<td>期間</td>
+<td>2025 年 1 月 1 日至 12 月 31 日</td>
+</tr>
+<tr>
+<td>電力</td>
+<td>電力碳足跡係數 <strong>0.495</strong> kgCO₂e／度（含上游與輸配損耗）</td>
+</tr>
+<tr>
+<td>分配</td>
+<td>熱處理線由你決定；鋼屑採截斷法</td>
+</tr>
+</tbody>
+</table></div>
+<h3>甲廠給你的資料</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>階段</th>
+<th>項目</th>
+<th>每公噸螺栓</th>
+<th>係數（教學示意）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原料取得</td>
+<td>鋼線材</td>
+<td>1,150 kg</td>
+<td>2.10 kgCO₂e／kg</td>
+</tr>
+<tr>
+<td>原料取得</td>
+<td>鋅</td>
+<td>6 kg</td>
+<td>3.5 kgCO₂e／kg</td>
+</tr>
+<tr>
+<td>原料取得</td>
+<td>包材</td>
+<td>30 kg</td>
+<td>1.2 kgCO₂e／kg</td>
+</tr>
+<tr>
+<td>原料取得</td>
+<td>線材運輸 200 km</td>
+<td>230 延噸公里</td>
+<td>0.15 kgCO₂e／延噸公里</td>
+</tr>
+<tr>
+<td>製造</td>
+<td>熱處理以外的用電</td>
+<td>550 度</td>
+<td>0.495 kgCO₂e／度</td>
+</tr>
+<tr>
+<td>製造</td>
+<td>熱處理的用電</td>
+<td><strong>待分配</strong></td>
+<td>0.495 kgCO₂e／度</td>
+</tr>
+<tr>
+<td>製造</td>
+<td>熱處理的天然氣</td>
+<td><strong>待分配</strong></td>
+<td>2.4 kgCO₂e／m³（含上游）</td>
+</tr>
+<tr>
+<td>製造</td>
+<td>製程用水</td>
+<td>4 m³</td>
+<td>0.20 kgCO₂e／m³</td>
+</tr>
+<tr>
+<td>製造</td>
+<td>污泥、廢液處理</td>
+<td>25 kg</td>
+<td>0.45 kgCO₂e／kg</td>
+</tr>
+</tbody>
+</table></div>
+<p>熱處理線只有一顆電表。2025 年用電 5,000,000 度、天然氣 250,000 m³，同時處理：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>高強度螺栓</th>
+<th>汽車用扣件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>處理重量</td>
+<td>12,000 公噸</td>
+<td>8,000 公噸</td>
+</tr>
+<tr>
+<td>售價</td>
+<td>每公噸 4.5 萬元</td>
+<td>每公噸 9 萬元</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>你的任務</strong></p>
+<ol start="14">
+<li>回覆環安課長：為什麼不能直接相除？</li>
+<li>熱處理線要依重量還是依售價分配？算出兩種結果，並說明你選哪一種。</li>
+<li>算出 1 公噸螺栓的碳足跡，找出前兩大熱點。</li>
+<li>做三個敏感度情境：鋼線材改用電爐鋼（係數 1.0）、良率提高（線材用量降為 1.10 公噸）、一半用電以再生能源憑證認列（以 0 計，僅供示意）。熱點有沒有改變？</li>
+<li>回覆廠長：產品碳足跡和 CBAM 內含排放，為什麼不是同一個數字？</li>
+<li>業務經理想把碳標籤印在工業螺栓的型錄上，可以嗎？家用螺絲組呢？</li>
+</ol>
+<h2 id="reduction">八、任務 5　先改哪一個？</h2>
+<p>盤查清冊交到總經理手上，他問：「下一步要從哪裡改？」各部門很快交出七份提案，投資合計超過一億元。財務長說：</p>
+<blockquote>
+<p>「每一份提案都說自己很重要。可是錢只有這麼多，我需要知道：<strong>每減一噸，各花多少錢？</strong>」</p>
+</blockquote>
+<h3>資料一　電用在哪裡</h3>
+<p>外購電力是最大的排放源，但「外購電力」本身沒辦法改善，要拆到用途。下表是分區電表與設備運轉紀錄整理出來的結果（單位：萬度）。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>甲廠</th>
+<th>乙廠</th>
+<th>丙廠</th>
+<th>合計</th>
+<th>性質</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熱處理（含清洗、排風）</td>
+<td>600</td>
+<td>—</td>
+<td>—</td>
+<td>600</td>
+<td>製程</td>
+</tr>
+<tr>
+<td>冷鍛成型</td>
+<td>220</td>
+<td>240</td>
+<td>40</td>
+<td>500</td>
+<td>製程</td>
+</tr>
+<tr>
+<td>空壓系統</td>
+<td>180</td>
+<td>140</td>
+<td>100</td>
+<td>420</td>
+<td>公用</td>
+</tr>
+<tr>
+<td>抽線與電鍍</td>
+<td>330</td>
+<td>70</td>
+<td>—</td>
+<td>400</td>
+<td>製程</td>
+</tr>
+<tr>
+<td>冰水與空調</td>
+<td>110</td>
+<td>40</td>
+<td>150</td>
+<td>300</td>
+<td>公用</td>
+</tr>
+<tr>
+<td>照明</td>
+<td>40</td>
+<td>40</td>
+<td>40</td>
+<td>120</td>
+<td>公用</td>
+</tr>
+<tr>
+<td>辦公與資訊</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>60</td>
+<td>其他</td>
+</tr>
+<tr>
+<td><strong>合計</strong></td>
+<td><strong>1,500</strong></td>
+<td><strong>550</strong></td>
+<td><strong>350</strong></td>
+<td><strong>2,400</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>資料二　七份提案</h3>
+<p>電價每度 4 元、天然氣每立方公尺 15 元、綠電溢價每度 1.8 元，均為教學示意。年化投資採直線攤提（投資 ÷ 年限），不折現。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>提案</th>
+<th>提案部門</th>
+<th>效果</th>
+<th>投資<br>（萬元）</th>
+<th>年限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空壓系統改善</td>
+<td>廠務</td>
+<td>年節電 100 萬度</td>
+<td>600</td>
+<td>10</td>
+</tr>
+<tr>
+<td>LED 照明汰換</td>
+<td>廠務</td>
+<td>年節電 30 萬度</td>
+<td>300</td>
+<td>10</td>
+</tr>
+<tr>
+<td>高效冰水主機</td>
+<td>廠務</td>
+<td>年節電 90 萬度</td>
+<td>1,500</td>
+<td>15</td>
+</tr>
+<tr>
+<td>熱處理爐廢熱回收</td>
+<td>熱處理課</td>
+<td>年省天然氣 6 萬 m³</td>
+<td>400</td>
+<td>10</td>
+</tr>
+<tr>
+<td>屋頂太陽光電 1,500 kWp</td>
+<td>總務</td>
+<td>年自發自用 187.5 萬度；維運每年 75 萬元</td>
+<td>7,500</td>
+<td>20</td>
+</tr>
+<tr>
+<td>綠電轉供</td>
+<td>業務</td>
+<td>每年 600 萬度，另付溢價</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>冷媒洩漏管理</td>
+<td>環安</td>
+<td>年逸散率 8.5% → 3%；保養每年加 10 萬元；每年少補 27.5 kg，每公斤 500 元</td>
+<td>60</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>每噸減量成本 ＝（年化投資 ＋ 年營運成本增減 − 年節省費用）÷ 年減量</strong></p>
+</blockquote>
+<p><strong>你的任務</strong></p>
+<ol start="20">
+<li>用帕雷托（Pareto）分析排出六類排放源的占比與累積占比。</li>
+<li>從資料一找出：哪三個用途屬於「量大、自己也改得動」？</li>
+<li>算出七份提案的每噸減量成本，由低到高排成<strong>邊際減量成本曲線</strong>（Marginal Abatement Cost Curve, MACC）。</li>
+<li>七項全做，2030 年減 42% 的目標達得到嗎？客戶要求的再生能源 50%，還差多少度？</li>
+<li><strong>小組決策</strong>：董事會第一年只核准 <strong>1,500 萬元</strong>的投資。你會選哪些提案？準備兩分鐘，說服財務長。</li>
+<li>鋼線材的排放是公司自己的四倍。請提出一件<strong>採購部門明年就能做</strong>的事。</li>
+</ol>
+<h3>決策會議的六個角色</h3>
+<p>分組討論第 24 題時，每人抽一個角色，先用角色的立場發言一輪，再一起做決定。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>你在乎的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>財務長</td>
+<td>每一塊錢減多少碳？多久回收？</td>
+</tr>
+<tr>
+<td>廠務經理</td>
+<td>停機時間、維修人力、今年真的做得完嗎？</td>
+</tr>
+<tr>
+<td>熱處理課長</td>
+<td>不能影響產品硬度與交期</td>
+</tr>
+<tr>
+<td>業務經理</td>
+<td>客戶要的是再生能源 50%，不是省電</td>
+</tr>
+<tr>
+<td>採購經理</td>
+<td>鋼材最重，但供應商不一定願意配合</td>
+</tr>
+<tr>
+<td>廠長</td>
+<td>丁廠就要蓋了，現在投資的設備以後用得到嗎？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verify">九、任務 6　換你來查</h2>
+<p>公司委託查驗機構，同時查證 2025 年度組織盤查與螺栓的產品碳足跡。查證看的是<strong>已經發生的資料是否正確</strong>，核心問題不是「算得對不對」，而是「<strong>憑什麼相信</strong>」。</p>
+<h3>熱身：這份草稿藏了 8 個錯誤</h3>
+<p>下面是一份<strong>故意寫錯</strong>的報告摘要。請扮演查驗組，找出錯誤、說明依據，並開立觀察項。</p>
+<blockquote>
+<p><strong>甲、2025 年度組織盤查摘要（草稿）</strong></p>
+<p>本公司採營運控制法，涵蓋甲、乙、丙廠與總公司，GWP 採 IPCC AR5。</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>排放源</th>
+<th>草稿的計算</th>
+<th>草稿的結果（tCO₂e）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外購電力</td>
+<td>丙廠屋頂太陽能發電 50 萬度，已自用電中扣除；<br>23,500,000 × 0.466 ÷ 1,000；係數引用經濟部能源署</td>
+<td>10,951.000</td>
+</tr>
+<tr>
+<td>天然氣</td>
+<td>300,000 × 2.1 ÷ 1,000</td>
+<td>630.000</td>
+</tr>
+<tr>
+<td>柴油</td>
+<td>依採購單 31,200 × 2.6 ÷ 1,000</td>
+<td>81.120</td>
+</tr>
+<tr>
+<td>汽油</td>
+<td>15,000 × 2.26 ÷ 1,000</td>
+<td>33.900</td>
+</tr>
+<tr>
+<td>冷媒 HFC-134a</td>
+<td>500 × 8.5% × 1,530 ÷ 1,000</td>
+<td>65.025</td>
+</tr>
+<tr>
+<td>化糞池</td>
+<td>300 × 3.825 × 28 ÷ 1,000</td>
+<td>32.130</td>
+</tr>
+<tr>
+<td>員工通勤</td>
+<td>0</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td><strong>合計</strong></td>
+<td>—</td>
+<td><strong>11,793.175</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>乙、高強度螺栓碳足跡摘要（草稿）</strong></p>
+<p>宣告單位 1 公噸，搖籃到大門。原料取得 2,506.50 kg。熱處理線能耗依產品售價分配，螺栓每公噸合計用電 728.6 度，乘以 0.466；天然氣 8.93 m³；製造合計 372.99 kg。小計 2,879.49 kg，扣除本公司購買的碳權 500 kg，碳足跡為 <strong>2,379.49 kgCO₂e</strong>。</p>
+</blockquote>
+<p><strong>你的任務</strong></p>
+<ol start="26">
+<li>找出 8 個錯誤，填進觀察項記錄表：哪一頁哪個數字、依據什麼、證據是什麼、屬於哪一級。</li>
+<li>受查方說：「草稿和正確值只差不到 2%，沒關係吧？」你怎麼回答？</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>分級</th>
+<th>意義</th>
+<th>處理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>重大不符合</strong></td>
+<td>違反規範的要求，或影響結論與總量</td>
+<td>修正後才能出具查證聲明</td>
+</tr>
+<tr>
+<td><strong>次要不符合</strong></td>
+<td>偏離規範，但影響有限</td>
+<td>應修正</td>
+</tr>
+<tr>
+<td><strong>觀察項</strong></td>
+<td>建議改善，不強制</td>
+<td>列入追蹤</td>
+</tr>
+<tr>
+<td><strong>加分項</strong></td>
+<td>超出要求的好做法</td>
+<td>記錄下來，值得分享</td>
+</tr>
+</tbody>
+</table></div>
+<h3>正式互評：兩輪對調</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>時間</th>
+<th>第一輪</th>
+<th>第二輪（角色對調）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 分鐘</td>
+<td>甲組當<strong>報告組</strong>，說明成果</td>
+<td>乙組當報告組</td>
+</tr>
+<tr>
+<td>20 分鐘</td>
+<td>乙組當<strong>查驗組</strong>，提問並記錄</td>
+<td>甲組當查驗組</td>
+</tr>
+</tbody>
+</table></div>
+<p>自己寫的報告，一定由另一組來查，因為查證的價值來自<strong>獨立</strong>。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>報告組：說清楚，不辯護</th>
+<th>查驗組：問具體，不下判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用「事實＋依據」回答</td>
+<td>指出哪一頁、哪個數字、依據哪一條</td>
+</tr>
+<tr>
+<td>答不出來，就說明要調閱什麼資料、何時回覆</td>
+<td>先問「憑什麼」，再問「算得對不對」</td>
+</tr>
+<tr>
+<td>被指出問題時，謝謝對方並記下來</td>
+<td>看證據，不看喜好</td>
+</tr>
+<tr>
+<td>不誇大，每個減量數字都附佐證</td>
+<td>也要記下對方做得好的地方</td>
+</tr>
+</tbody>
+</table></div>
+<p>提問的寫法，差別在有沒有依據：</p>
+<ul>
+<li>可以更好：「你們這個數字是怎麼來的？」</li>
+<li>比較好：「天然氣 300,000 立方公尺，是 12 張月帳單的合計嗎？和流量計的紀錄差多少？」</li>
+</ul>
+<p>每一組至少開立 <strong>3 個觀察項</strong>，其中至少 1 個是「重大」或「次要」。收到觀察項的組別，修正報告並填寫修正紀錄。</p>
+<h3>用生成式 AI 當你的練習對手</h3>
+<blockquote>
+<p>以下練習請搭配生成式 AI（如 ChatGPT、Gemini、Claude）。只使用本個案的虛構資料，不要貼上真實公司的內部資料；AI 給的數字與條文，請回到教科書或官方網站核對。</p>
+</blockquote>
+<ul>
+<li><strong>第 0 步　先寫下自己的想法</strong>：先不要問 AI，列出你覺得報告裡最弱的三個地方。</li>
+<li><strong>鷹架①　先把觀念問懂</strong>：「請說明查證時的重大性，定量和定性各看什麼，先不要替我判斷。」</li>
+<li><strong>鷹架②　再請它教我做出來</strong>：「這是我們的報告摘要：〔貼上〕。請扮演查驗人員，一次只問我一個問題，等我回答後再追問。」</li>
+<li><strong>鷹架③　換成我自己的題目</strong>：「如果換成我打工的店或我熟悉的公司，最可能漏掉的排放源是什麼？請先讓我猜。」</li>
+<li><strong>形成自己的看法</strong>：寫下 AI 幫你想到的一點，以及你修正 AI 的一點。</li>
+</ul>
+<h2 id="reply">十、回信給總經理</h2>
+<p>六個任務做完，請用一頁回答總經理最初的三個問題：</p>
+<ol>
+<li>四封信要的，是同一份數字嗎？</li>
+<li>算出來之後，對公司自己有什麼用？</li>
+<li>有人來查，我們站得住腳嗎？</li>
+</ol>
+<h2 id="appendix">附錄　核對值與資料來源</h2>
+<h3>核對值</h3>
+<details><summary>先自己算完，再打開對答案</summary><div class="tw"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>核對值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 年類別 1＋2 合計</td>
+<td>12,013.280 tCO₂e</td>
+</tr>
+<tr>
+<td>2024 年類別 1＋2 合計（內部試算）</td>
+<td>11,976.831 tCO₂e</td>
+</tr>
+<tr>
+<td>加權平均低位熱值</td>
+<td>8,712 kcal／m³</td>
+</tr>
+<tr>
+<td>數據品質加權總分</td>
+<td>約 3.3 分</td>
+</tr>
+<tr>
+<td>1 公噸螺栓的碳足跡</td>
+<td>2,944.55 kgCO₂e</td>
+</tr>
+<tr>
+<td>七份提案合計年減量</td>
+<td>4,856.70 tCO₂e</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>官方來源</h3>
+<p>使用前請到官方網站確認最新版本。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>主題</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>組織盤查</td>
+<td>ISO 14064-1:2018；《溫室氣體排放量盤查登錄及查驗管理辦法》；環境部《溫室氣體排放量盤查作業指引》</td>
+</tr>
+<tr>
+<td>查證</td>
+<td>ISO 14064-3:2019</td>
+</tr>
+<tr>
+<td>產品碳足跡</td>
+<td>ISO 14067:2018；《自願性產品碳足跡核定標示及管理辦法》；環境部產品碳足跡資訊網</td>
+</tr>
+<tr>
+<td>電力排碳係數</td>
+<td>經濟部能源署　歷年電力排碳係數</td>
+</tr>
+<tr>
+<td>CBAM</td>
+<td>Regulation (EU) 2023/956</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整書目見《永續賦能》書末〈參考文獻與資料〉。</p>
+</section>
+</main>
+<footer>© 2026 臺中科大 AIBILA 研究室 · 教學虛構案例，僅供教學使用 · <a href="https://github.com/ChihtengChen/Public" target="_blank" rel="noopener">GitHub Repo</a></footer>
+<script>
+const btns=[...document.querySelectorAll('.tab-btn')],panels=[...document.querySelectorAll('.tab-panel')];
+function show(id){btns.forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});panels.forEach(p=>p.classList.toggle('active',p.id===id))}
+// #intro、#bg 切頁籤；其他章節 id 先切到所在頁籤，再捲過去
+function route(){const h=decodeURIComponent(location.hash.slice(1)),el=h&&document.getElementById(h);if(!el)return;const p=el.closest('.tab-panel');if(!p)return;show(p.id);if(p===el)window.scrollTo({top:0,behavior:'instant'});else requestAnimationFrame(()=>el.scrollIntoView({behavior:'instant'}))}
+btns.forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#'+b.dataset.tab)route();else location.hash=b.dataset.tab}));
+addEventListener('hashchange',route);addEventListener('load',route);route();
+</script>
+</body>
+</html>
