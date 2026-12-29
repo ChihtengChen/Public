@@ -168,7 +168,8 @@ function makeScore(){
   var muted=false,started=false,blocked=false,loading=false,VOL=0.85,ft=null;
   /* 瀏覽器會擋下未經點擊的聲音：被擋時按鈕改為提示，等使用者點一下再播 */
   function label(){var b=document.getElementById('mute');
-    b.textContent=blocked?'🔇 點一下開啟配樂':(muted?'🔇 靜音':(loading?'⏳ 配樂載入中':'🔊 配樂'));b.classList.toggle('need-tap',blocked);}
+    b.textContent=blocked?'🔇 點一下開啟配樂':(muted?'🔇 靜音':(loading?'⏳ 配樂載入中':'🔊 配樂'));b.classList.toggle('need-tap',blocked);
+    if(window.parent!==window)window.parent.postMessage({introSound:(blocked||muted)?'off':(loading?'loading':'on')},location.origin);}
   function tryPlay(){bgmEl.play().catch(function(e){if(e.name==='NotAllowedError'){blocked=true;label();}});}
   bgmEl.addEventListener('play',function(){blocked=false;loading=true;label();});
   ['playing','pause','error'].forEach(function(n){bgmEl.addEventListener(n,function(){loading=false;label();});});
