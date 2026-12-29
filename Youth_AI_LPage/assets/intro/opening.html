@@ -95,7 +95,7 @@
   <button id="mode">▶ 自動播放</button>
   <button id="replay">⟲ 重播</button>
   <button id="pickBar">🎵 換配樂</button>
-  <button id="mute">🔊 配樂</button>
+  <button id="mute">開啟聲音 🔊</button>
   <button id="full">⛶ 全螢幕</button>
   <div id="prog"><div id="fill"></div></div>
   <span>速度</span>
@@ -166,10 +166,11 @@ function makeScore(){
   if(!bgmEl) return null;
   bgmEl.loop=true;bgmEl.volume=0;
   var muted=false,started=false,blocked=false,loading=false,VOL=0.85,ft=null;
-  /* 瀏覽器會擋下未經點擊的聲音：被擋時按鈕改為提示，等使用者點一下再播 */
+  /* 瀏覽器會擋下未經點擊的聲音：被擋時按鈕變橘色，等使用者點一下再播。
+     按鈕文字一律寫「按下去會做什麼」，並傳給首頁右上角的聲音鈕，兩顆永遠相同 */
   function label(){var b=document.getElementById('mute');
-    b.textContent=blocked?'🔇 點一下開啟配樂':(muted?'🔇 靜音':(loading?'⏳ 配樂載入中':'🔊 配樂'));b.classList.toggle('need-tap',blocked);
-    if(window.parent!==window)window.parent.postMessage({introSound:(blocked||muted)?'off':(loading?'loading':'on')},location.origin);}
+    b.textContent=(blocked||muted)?'開啟聲音 🔊':(loading?'載入中 ⏳':'關閉聲音 🔇');b.classList.toggle('need-tap',blocked);
+    if(window.parent!==window)window.parent.postMessage({introSound:b.textContent},location.origin);}
   function tryPlay(){bgmEl.play().catch(function(e){if(e.name==='NotAllowedError'){blocked=true;label();}});}
   bgmEl.addEventListener('play',function(){blocked=false;loading=true;label();});
   ['playing','pause','error'].forEach(function(n){bgmEl.addEventListener(n,function(){loading=false;label();});});

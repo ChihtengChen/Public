@@ -2953,21 +2953,20 @@ window.addEventListener('scroll', function () {
       sk=document.getElementById('introSkip'),
       sd=document.getElementById('introSound');
   if(!ov||!fr||!sk||!sd) return;
-  /* 聲音鈕：操作 opening.html 的配樂鈕，文字依它回報的狀態更新 */
-  var SOUND={off:'開啟聲音 🔊',loading:'載入中 ⏳',on:'關閉聲音 🔇'};
+  /* 聲音鈕：操作 opening.html 的配樂鈕，文字直接沿用該鈕，兩顆永遠相同 */
   sd.addEventListener('click', function(){
     var b=fr.contentDocument&&fr.contentDocument.getElementById('mute');
     if(b) b.click();
   });
   window.addEventListener('message', function(e){
-    if(e.source===fr.contentWindow && e.data && SOUND[e.data.introSound]) sd.textContent=SOUND[e.data.introSound];
+    if(e.source===fr.contentWindow && e.data && typeof e.data.introSound==='string') sd.textContent=e.data.introSound;
   });
   var opener=null;
   function open(e){
     if(e) e.preventDefault();
     opener=document.activeElement;
-    sd.textContent=SOUND.off;
-    fr.src='assets/intro/opening.html?v=120&autostart=1';   // 相對路徑，子路徑相容
+    sd.textContent='開啟聲音 🔊';
+    fr.src='assets/intro/opening.html?v=121&autostart=1';   // 相對路徑，子路徑相容
     ov.classList.add('show');
     ov.setAttribute('aria-hidden','false');
     document.documentElement.style.overflow='hidden';   // 鎖背景捲動
